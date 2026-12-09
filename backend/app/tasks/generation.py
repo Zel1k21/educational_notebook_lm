@@ -1,0 +1,78 @@
+import asyncio
+import logging
+from datetime import datetime, timezone
+from uuid import UUID
+
+from sqlalchemy import select, text
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
+
+from app.celery_app import celery_app
+from app.core.config import settings
+from app.models.artifact import Artifact
+from app.models.generation_job import GenerationJob, GenerationJobSource
+from app.models.source_material import SourceMaterial
+from app.services.artifact_validation import validate_content
+from app.services.generation import provider
+
+logger = logging.getLogger(__name__)
+
+
+async def process_generation(job_id: UUID) -> None:
+    # Each Celery invocation owns its event loop and engine; no pooled asyncpg connection crosses loops.
+    engine = create_async_engine(settings.database_url, poolclass=NullPool)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+    lock_key = job_id.int & ((1 << 63) - 1)
+    try:
+        async with engine.connect() as lock_connection:
+            acquired = await lock_connection.scalar(text("SELECT pg_try_advisory_lock(:key)"), {"key": lock_key})
+            if not acquired:
+                return
+            try:
+                async with sessions() as db:
+                    job = await db.get(GenerationJob, job_id)
+                    if job is None or job.status == "completed" or job.artifact_id is not None or job.status == "failed":
+                        return
+                    job.status = "processing"
+                    await db.commit()
+                    rows = await db.execute(
+                        select(SourceMaterial.title)
+                        .join(GenerationJobSource, GenerationJobSource.source_material_id == SourceMaterial.id)
+                        .where(GenerationJobSource.job_id == job_id)
+                        .order_by(GenerationJobSource.source_material_id)
+                    )
+                    titles = list(rows.scalars())
+                    if not titles:
+                        raise ValueError("Job has no source materials")
+                    content = await provider.generate(job.type, titles, job.parameters)
+                    validate_content(job.type, content)
+
+                    locked_job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())
+                    if locked_job is None or locked_job.artifact_id is not None or locked_job.status == "completed":
+                        return
+                    artifact = Artifact(user_id=job.user_id, title=f"{job.type.capitalize()}: {titles[0]}", type=job.type, content=content)
+                    db.add(artifact)
+                    await db.flush()
+                    locked_job.artifact_id = artifact.id
+                    locked_job.status = "completed"
+                    locked_job.completed_at = datetime.now(timezone.utc)
+                    locked_job.error_message = None
+                    await db.commit()
+            except Exception:
+                logger.exception("Generation failed for job %s", job_id)
+                async with sessions() as db:
+                    job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())
+                    if job is not None and job.artifact_id is None and job.status != "completed":
+                        job.status = "failed"
+                        job.error_message = "Generation failed; check server logs"
+                        job.completed_at = datetime.now(timezone.utc)
+                        await db.commit()
+            finally:
+                await lock_connection.execute(text("SELECT pg_advisory_unlock(:key)"), {"key": lock_key})
+    finally:
+        await engine.dispose()
+
+
+@celery_app.task(name="app.tasks.generation.run_generation")
+def run_generation(job_id: str) -> None:
+    asyncio.run(process_generation(UUID(job_id)))

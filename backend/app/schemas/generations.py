@@ -1,0 +1,40 @@
+from datetime import datetime
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from app.schemas.artifacts import ArtifactType
+
+
+class GenerationCreate(BaseModel):
+    type: ArtifactType
+    source_material_ids: list[UUID] = Field(min_length=1, max_length=20)
+    parameters: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def unique_sources(self) -> "GenerationCreate":
+        if len(set(self.source_material_ids)) != len(self.source_material_ids):
+            raise ValueError("Duplicate source material IDs")
+        return self
+
+
+class GenerationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    user_id: UUID
+    artifact_id: UUID | None
+    type: ArtifactType
+    source_material_ids: list[UUID]
+    parameters: dict
+    status: str
+    error_message: str | None
+    created_at: datetime
+    completed_at: datetime | None
+
+
+class GenerationList(BaseModel):
+    items: list[GenerationResponse]
+    total: int
+    limit: int
+    offset: int

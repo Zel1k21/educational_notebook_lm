@@ -1,0 +1,53 @@
+from contextlib import asynccontextmanager
+import asyncio
+
+from fastapi import FastAPI, HTTPException
+from redis.asyncio import Redis
+from sqlalchemy import text
+from app.api.auth import router as auth_router
+from app.api.users import router as users_router
+from app.api.artifacts import router as artifacts_router
+from app.api.templates import router as templates_router
+from app.api.materials import router as materials_router
+from app.api.generations import router as generations_router
+from app.core.database import engine
+from app.core.config import settings
+from app.services.storage import storage
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await storage.ensure_buckets()
+    yield
+    await engine.dispose()
+
+
+app = FastAPI(title="Teacher AI Platform API", lifespan=lifespan)
+app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
+app.include_router(users_router, prefix="/api/users", tags=["users"])
+app.include_router(artifacts_router, prefix="/api/artifacts", tags=["artifacts"])
+app.include_router(templates_router, prefix="/api/templates", tags=["templates"])
+app.include_router(materials_router, prefix="/api/materials", tags=["materials"])
+app.include_router(generations_router, prefix="/api/generations", tags=["generations"])
+
+
+@app.get("/health/live")
+async def live() -> dict[str, str]:
+    return {"status": "ok"}
+
+
+@app.get("/health/ready")
+async def ready() -> dict[str, str]:
+    redis = Redis.from_url(settings.redis_url)
+    try:
+        async with engine.connect() as connection:
+            version = await connection.scalar(text("SELECT version_num FROM alembic_version LIMIT 1"))
+            if version is None:
+                raise RuntimeError("Database migrations are not applied")
+        await redis.ping()
+        await asyncio.to_thread(storage.client.list_buckets)
+    except Exception:
+        raise HTTPException(status_code=503, detail="A required dependency is unavailable") from None
+    finally:
+        await redis.aclose()
+    return {"status": "ok"}
