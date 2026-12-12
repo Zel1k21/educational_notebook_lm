@@ -10,6 +10,7 @@ from app.api.artifacts import router as artifacts_router
 from app.api.templates import router as templates_router
 from app.api.materials import router as materials_router
 from app.api.generations import router as generations_router
+from app.api.projects import router as projects_router
 from app.core.database import engine
 from app.core.config import settings
 from app.services.storage import storage
@@ -29,6 +30,7 @@ app.include_router(artifacts_router, prefix="/api/artifacts", tags=["artifacts"]
 app.include_router(templates_router, prefix="/api/templates", tags=["templates"])
 app.include_router(materials_router, prefix="/api/materials", tags=["materials"])
 app.include_router(generations_router, prefix="/api/generations", tags=["generations"])
+app.include_router(projects_router, prefix="/api/projects", tags=["projects"])
 
 
 @app.get("/health/live")

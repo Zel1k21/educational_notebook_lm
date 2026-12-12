@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-ArtifactType = Literal["quiz", "presentation", "infographic"]
+ArtifactType = Literal["quiz", "presentation", "infographic", "notes", "flashcards", "crossword"]
 
 
 class ArtifactCreate(BaseModel):
@@ -12,6 +12,7 @@ class ArtifactCreate(BaseModel):
     type: ArtifactType
     content: dict
     template_id: UUID | None = None
+    project_id: UUID | None = None
 
 
 class ArtifactUpdate(BaseModel):
@@ -30,6 +31,7 @@ class ArtifactResponse(BaseModel):
 
     id: UUID
     user_id: UUID
+    project_id: UUID
     title: str
     type: ArtifactType
     content: dict

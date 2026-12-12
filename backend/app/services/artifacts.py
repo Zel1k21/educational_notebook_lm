@@ -10,17 +10,19 @@ from app.models.template import Template
 from app.repositories.artifacts import get_owned
 from app.schemas.artifacts import ArtifactCreate, ArtifactRestore, ArtifactUpdate
 from app.services.artifact_validation import validate_content
+from app.services.projects import resolve_project_id
 
 
 async def create_artifact(db: AsyncSession, user_id: UUID, data: ArtifactCreate) -> Artifact:
     validate_content(data.type, data.content)
+    project_id = await resolve_project_id(db, user_id, data.project_id)
     if data.template_id is not None:
         template = await db.get(Template, data.template_id)
         if template is None:
             raise HTTPException(status_code=404, detail="Template not found")
         if template.type != data.type:
             raise HTTPException(status_code=422, detail="Template type does not match artifact type")
-    artifact = Artifact(user_id=user_id, title=data.title, type=data.type, content=data.content, template_id=data.template_id)
+    artifact = Artifact(user_id=user_id, project_id=project_id, title=data.title, type=data.type, content=data.content, template_id=data.template_id)
     db.add(artifact)
     await db.commit()
     await db.refresh(artifact)

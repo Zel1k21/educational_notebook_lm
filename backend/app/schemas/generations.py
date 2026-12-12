@@ -8,6 +8,7 @@ from app.schemas.artifacts import ArtifactType
 
 class GenerationCreate(BaseModel):
     type: ArtifactType
+    project_id: UUID | None = None
     source_material_ids: list[UUID] = Field(min_length=1, max_length=20)
     parameters: dict = Field(default_factory=dict)
 
@@ -23,6 +24,7 @@ class GenerationResponse(BaseModel):
 
     id: UUID
     user_id: UUID
+    project_id: UUID
     artifact_id: UUID | None
     type: ArtifactType
     source_material_ids: list[UUID]

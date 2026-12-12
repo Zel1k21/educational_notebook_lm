@@ -10,6 +10,8 @@ from app.models.user import User
 from app.repositories.artifacts import list_owned, list_versions
 from app.schemas.artifacts import ArtifactCreate, ArtifactList, ArtifactResponse, ArtifactRestore, ArtifactUpdate, VersionList
 from app.services.artifacts import create_artifact, delete_artifact, require_owned, restore_artifact, update_artifact
+from app.services.projects import require_owned as require_project
+from app.schemas.projects import MoveToProject
 
 router = APIRouter()
 Db = Annotated[AsyncSession, Depends(get_db)]
@@ -24,9 +26,21 @@ async def create(data: ArtifactCreate, db: Db, user: CurrentUser) -> ArtifactRes
 
 
 @router.get("", response_model=ArtifactList)
-async def list_artifacts(db: Db, user: CurrentUser, limit: Limit = 20, offset: Offset = 0) -> ArtifactList:
-    items, total = await list_owned(db, user.id, limit, offset)
+async def list_artifacts(db: Db, user: CurrentUser, limit: Limit = 20, offset: Offset = 0, project_id: UUID | None = None) -> ArtifactList:
+    if project_id is not None:
+        await require_project(db, project_id, user.id)
+    items, total = await list_owned(db, user.id, limit, offset, project_id)
     return ArtifactList(items=items, total=total, limit=limit, offset=offset)
+
+
+@router.patch("/{artifact_id}/project", response_model=ArtifactResponse)
+async def move_artifact(artifact_id: UUID, data: MoveToProject, db: Db, user: CurrentUser) -> ArtifactResponse:
+    artifact = await require_owned(db, artifact_id, user.id, lock=True)
+    await require_project(db, data.project_id, user.id)
+    artifact.project_id = data.project_id
+    await db.commit()
+    await db.refresh(artifact)
+    return artifact
 
 
 @router.get("/{artifact_id}", response_model=ArtifactResponse)

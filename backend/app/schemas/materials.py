@@ -8,6 +8,7 @@ class MaterialResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    project_id: UUID
     title: str
     original_filename: str
     file_type: str

@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.user import User
+from app.models.project import Project
 from app.repositories.users import get_by_email
 from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse
 
@@ -15,6 +16,8 @@ async def register(db: AsyncSession, data: RegisterRequest) -> User:
     user = User(email=email, password_hash=hash_password(data.password), name=data.name)
     db.add(user)
     try:
+        await db.flush()
+        db.add(Project(user_id=user.id, name="Без названия", is_default=True))
         await db.commit()
     except IntegrityError:
         await db.rollback()

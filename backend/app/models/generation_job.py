@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -11,13 +11,16 @@ from app.models.base import Base
 class GenerationJob(Base):
     __tablename__ = "generation_jobs"
     __table_args__ = (
-        CheckConstraint("type IN ('quiz', 'presentation', 'infographic')", name="ck_generation_jobs_type"),
+        CheckConstraint("type IN ('quiz', 'presentation', 'infographic', 'notes', 'flashcards', 'crossword')", name="ck_generation_jobs_type"),
         CheckConstraint("status IN ('queued', 'processing', 'completed', 'failed')", name="ck_generation_jobs_status"),
+        ForeignKeyConstraint(["project_id", "user_id"], ["projects.id", "projects.user_id"], name="fk_generation_jobs_project_owner", ondelete="RESTRICT"),
         Index("ix_generation_jobs_user_created", "user_id", "created_at"),
+        Index("ix_generation_jobs_project_created", "project_id", "created_at"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
     artifact_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("artifacts.id", ondelete="SET NULL"))
     type: Mapped[str] = mapped_column(String(30), nullable=False)
     parameters: Mapped[dict] = mapped_column(JSONB, nullable=False)
