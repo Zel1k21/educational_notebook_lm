@@ -14,9 +14,12 @@ async def get_owned(db: AsyncSession, artifact_id: UUID, user_id: UUID, *, lock:
     return await db.scalar(statement)
 
 
-async def list_owned(db: AsyncSession, user_id: UUID, limit: int, offset: int) -> tuple[list[Artifact], int]:
-    total = await db.scalar(select(func.count()).select_from(Artifact).where(Artifact.user_id == user_id))
-    result = await db.scalars(select(Artifact).where(Artifact.user_id == user_id).order_by(Artifact.created_at.desc(), Artifact.id.desc()).limit(limit).offset(offset))
+async def list_owned(db: AsyncSession, user_id: UUID, limit: int, offset: int, project_id: UUID | None = None) -> tuple[list[Artifact], int]:
+    condition = [Artifact.user_id == user_id]
+    if project_id is not None:
+        condition.append(Artifact.project_id == project_id)
+    total = await db.scalar(select(func.count()).select_from(Artifact).where(*condition))
+    result = await db.scalars(select(Artifact).where(*condition).order_by(Artifact.created_at.desc(), Artifact.id.desc()).limit(limit).offset(offset))
     return list(result), total or 0
 
 

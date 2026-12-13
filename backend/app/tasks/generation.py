@@ -50,7 +50,7 @@ async def process_generation(job_id: UUID) -> None:
                     locked_job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())
                     if locked_job is None or locked_job.artifact_id is not None or locked_job.status == "completed":
                         return
-                    artifact = Artifact(user_id=job.user_id, title=f"{job.type.capitalize()}: {titles[0]}", type=job.type, content=content)
+                    artifact = Artifact(user_id=job.user_id, project_id=job.project_id, title=f"{job.type.capitalize()}: {titles[0]}", type=job.type, content=content)
                     db.add(artifact)
                     await db.flush()
                     locked_job.artifact_id = artifact.id

@@ -10,7 +10,10 @@ async def get_owned(db: AsyncSession, material_id: UUID, user_id: UUID) -> Sourc
     return await db.scalar(select(SourceMaterial).where(SourceMaterial.id == material_id, SourceMaterial.user_id == user_id))
 
 
-async def list_owned(db: AsyncSession, user_id: UUID, limit: int, offset: int) -> tuple[list[SourceMaterial], int]:
-    total = await db.scalar(select(func.count()).select_from(SourceMaterial).where(SourceMaterial.user_id == user_id))
-    result = await db.scalars(select(SourceMaterial).where(SourceMaterial.user_id == user_id).order_by(SourceMaterial.created_at.desc(), SourceMaterial.id.desc()).limit(limit).offset(offset))
+async def list_owned(db: AsyncSession, user_id: UUID, limit: int, offset: int, project_id: UUID | None = None) -> tuple[list[SourceMaterial], int]:
+    condition = [SourceMaterial.user_id == user_id]
+    if project_id is not None:
+        condition.append(SourceMaterial.project_id == project_id)
+    total = await db.scalar(select(func.count()).select_from(SourceMaterial).where(*condition))
+    result = await db.scalars(select(SourceMaterial).where(*condition).order_by(SourceMaterial.created_at.desc(), SourceMaterial.id.desc()).limit(limit).offset(offset))
     return list(result), total or 0
