@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
-SUPPORTED_TYPES = {"presentation", "quiz", "infographic", "flashcards", "lesson_plan"}
+SUPPORTED_TYPES = {"presentation", "quiz", "infographic", "flashcards", "lesson_plan", "crossword"}
 
 
 def load_prompt_template(artifact_type: str) -> dict:

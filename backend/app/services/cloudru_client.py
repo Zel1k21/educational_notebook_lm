@@ -7,7 +7,8 @@ from pathlib import PurePosixPath
 import httpx
 
 from app.services.artifact_validation import SCHEMAS, validate_content
-from app.services.prompt_loader import build_prompt
+from app.services.crossword import build_crossword, crossword_words_schema
+from app.services.prompt_loader import build_prompt, load_prompt_template
 
 MODEL = "openai/gpt-6-luna"
 CHAT_URL = "https://foundation-models.api.cloud.ru/v1/chat/completions"
@@ -60,7 +61,12 @@ async def generate_artifact(
             source_parts.append(f"Прочитай исходный материал во вложении: {name}")
 
     prompt = build_prompt(artifact_type, parameters, "\n\n".join(source_parts))
-    schema = json.dumps(SCHEMAS[artifact_type], ensure_ascii=False)
+    if artifact_type == "crossword":
+        defaults = load_prompt_template("crossword")["defaults"]
+        word_count = parameters.get("word_count", defaults["word_count"])
+        schema = json.dumps(crossword_words_schema(word_count), ensure_ascii=False)
+    else:
+        schema = json.dumps(SCHEMAS[artifact_type], ensure_ascii=False)
 
     user_content = prompt["user_prompt"]
     if attachments:
@@ -102,5 +108,7 @@ async def generate_artifact(
         raw = "\n".join(lines[1:-1])
 
     content = json.loads(raw)
+    if artifact_type == "crossword":
+        content = build_crossword(content, word_count)
     validate_content(artifact_type, content)
     return content
