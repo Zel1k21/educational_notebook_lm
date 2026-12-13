@@ -2,10 +2,12 @@ import asyncio
 import json
 
 from app.services.cloudru_client import generate_artifact
+from app.services.prompt_loader import load_prompt_template
 
 
 async def create_lesson(parameters: dict, source_text: str = "", *, files=()) -> dict:
-    parameters = {"duration_minutes": 40, **parameters}
+    defaults = load_prompt_template("lesson_plan")["defaults"]
+    parameters = {"duration_minutes": defaults["duration_minutes"], **parameters}
     duration = parameters["duration_minutes"]
     if type(duration) is not int or duration < 1:
         raise ValueError("Длительность урока должна быть целым положительным числом")

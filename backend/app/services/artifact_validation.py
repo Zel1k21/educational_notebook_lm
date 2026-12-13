@@ -50,6 +50,33 @@ SCHEMAS: dict[str, dict] = {
             }},
         },
     },
+    "lesson_plan": {
+        "type": "object",
+        "required": ["title", "objectives", "stages"],
+        "additionalProperties": False,
+        "properties": {
+            "title": {"type": "string", "minLength": 1},
+            "objectives": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1},
+            },
+            "stages": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                    "type": "object",
+                    "required": ["title", "duration_minutes", "activity"],
+                    "additionalProperties": False,
+                    "properties": {
+                        "title": {"type": "string", "minLength": 1},
+                        "duration_minutes": {"type": "integer", "minimum": 1},
+                        "activity": {"type": "string", "minLength": 1},
+                    },
+                },
+            },
+        },
+    },
 }
 
 
