@@ -9,7 +9,7 @@ def build_prompt(
     parameters: dict,
     source_text: str
 ) -> dict:
-    if artifact_type not in {"presentation", "quiz", "infographic"}:
+    if artifact_type not in {"presentation", "quiz", "infographic", "lesson_plan"}:
         raise ValueError("Неизвестный тип артефакта")
 
     if not source_text.strip():
