@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from datetime import datetime, timezone
 from uuid import UUID
 
@@ -14,6 +15,7 @@ from app.models.generation_job import GenerationJob, GenerationJobSource
 from app.models.source_material import SourceMaterial
 from app.services.artifact_validation import validate_content
 from app.services.generation import provider
+from app.services.project_files import read_project_files
 
 logger = logging.getLogger(__name__)
 
@@ -36,15 +38,27 @@ async def process_generation(job_id: UUID) -> None:
                     job.status = "processing"
                     await db.commit()
                     rows = await db.execute(
-                        select(SourceMaterial.title)
+                        select(SourceMaterial)
                         .join(GenerationJobSource, GenerationJobSource.source_material_id == SourceMaterial.id)
                         .where(GenerationJobSource.job_id == job_id)
                         .order_by(GenerationJobSource.source_material_id)
                     )
-                    titles = list(rows.scalars())
-                    if not titles:
+                    materials = list(rows.scalars())
+                    if not materials:
                         raise ValueError("Job has no source materials")
-                    content = await provider.generate(job.type, titles, job.parameters)
+                    if any(
+                        material.user_id != job.user_id or material.project_id != job.project_id
+                        for material in materials
+                    ):
+                        raise ValueError("Source material no longer belongs to the project")
+                    titles = [material.title for material in materials]
+                    if os.getenv("GENERATION_PROVIDER", "test") == "cloudru":
+                        from app.services.cloudru_client import generate_artifact
+
+                        files = await read_project_files(materials)
+                        content = await generate_artifact(job.type, job.parameters, files=files)
+                    else:
+                        content = await provider.generate(job.type, titles, job.parameters)
                     validate_content(job.type, content)
 
                     locked_job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())

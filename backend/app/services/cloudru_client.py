@@ -8,6 +8,7 @@ import httpx
 
 from app.services.artifact_validation import SCHEMAS, validate_content
 from app.services.crossword import build_crossword, crossword_words_schema
+from app.services.quiz_options import balance_answer_positions
 from app.services.prompt_loader import build_prompt, load_prompt_template
 
 MODEL = "openai/gpt-6-luna"
@@ -111,4 +112,6 @@ async def generate_artifact(
     if artifact_type == "crossword":
         content = build_crossword(content, word_count)
     validate_content(artifact_type, content)
+    if artifact_type == "quiz":
+        balance_answer_positions(content)
     return content

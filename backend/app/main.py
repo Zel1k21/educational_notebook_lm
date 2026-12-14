@@ -11,10 +11,11 @@ from app.api.templates import router as templates_router
 from app.api.materials import router as materials_router
 from app.api.generations import router as generations_router
 from app.api.projects import router as projects_router
+from app.api.artifact_chat import router as artifact_chat_router
 from app.core.database import engine
 from app.core.config import settings
 from app.services.storage import storage
-
+from app.api.teacher_chat import router as teacher_chat_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -23,7 +24,7 @@ async def lifespan(_: FastAPI):
     await engine.dispose()
 
 
-app = FastAPI(title="Teacher AI Platform API", lifespan=lifespan)
+app = FastAPI(title="Рокфор", lifespan=lifespan)
 app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(users_router, prefix="/api/users", tags=["users"])
 app.include_router(artifacts_router, prefix="/api/artifacts", tags=["artifacts"])
@@ -31,6 +32,8 @@ app.include_router(templates_router, prefix="/api/templates", tags=["templates"]
 app.include_router(materials_router, prefix="/api/materials", tags=["materials"])
 app.include_router(generations_router, prefix="/api/generations", tags=["generations"])
 app.include_router(projects_router, prefix="/api/projects", tags=["projects"])
+app.include_router(artifact_chat_router, prefix="/api/projects", tags=["chat"])
+app.include_router(teacher_chat_router, prefix="/api/projects", tags=["chat"])
 
 
 @app.get("/health/live")

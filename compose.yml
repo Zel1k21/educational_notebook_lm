@@ -65,6 +65,7 @@ services:
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
       MINIO_PUBLIC_ENDPOINT: ${MINIO_PUBLIC_ENDPOINT:-http://localhost:9000}
+      CLOUDRU_API_KEY: ${CLOUDRU_API_KEY:-}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -87,6 +88,9 @@ services:
     restart: unless-stopped
     command: ["celery", "-A", "app.celery_app:celery_app", "worker", "--loglevel=info"]
     environment:
+      GENERATION_PROVIDER: ${GENERATION_PROVIDER:-test}
+      CLOUDRU_API_KEY: ${CLOUDRU_API_KEY:-}
+      CLOUDRU_MODEL: ${CLOUDRU_MODEL:-openai/gpt-6-luna}
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
       REDIS_URL: redis://redis:6379/0
@@ -103,6 +107,22 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+    networks:
+      - internal
+
+  cleanup-scheduler:
+    build: ./backend
+    restart: unless-stopped
+    command: ["celery", "-A", "app.celery_app:celery_app", "beat", "--loglevel=info", "--schedule=/tmp/celerybeat-schedule"]
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_QUEUE: generation
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
       - internal
 

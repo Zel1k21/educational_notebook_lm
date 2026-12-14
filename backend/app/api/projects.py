@@ -47,5 +47,5 @@ async def rename(project_id: UUID, data: ProjectUpdate, db: Db, user: CurrentUse
 
 
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete(project_id: UUID, db: Db, user: CurrentUser) -> None:
-    await delete_project(db, project_id, user.id)
+async def delete(project_id: UUID, db: Db, user: CurrentUser, with_contents: bool = False) -> None:
+    await delete_project(db, project_id, user.id, with_contents=with_contents)

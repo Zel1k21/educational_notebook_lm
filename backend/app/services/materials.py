@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models.source_material import SourceMaterial
-from app.models.generation_job import GenerationJobSource
+from app.services.file_deletion import detach_deletion_sources, queue_file_deletion
 from app.repositories.materials import get_owned
 from app.services.storage import storage
 from app.services.projects import resolve_project_id
@@ -73,12 +73,7 @@ async def delete_material(db: AsyncSession, material_id: UUID, user_id: UUID) ->
     material = await db.scalar(select(SourceMaterial).where(SourceMaterial.id == material_id, SourceMaterial.user_id == user_id).with_for_update())
     if material is None:
         raise HTTPException(status_code=404, detail="Material not found")
-    referenced = await db.scalar(select(GenerationJobSource.job_id).where(GenerationJobSource.source_material_id == material.id).limit(1))
-    if referenced is not None:
-        raise HTTPException(status_code=409, detail="Material is used by a generation job")
-    try:
-        await storage.delete(material.file_path)
-    except (BotoCoreError, ClientError, OSError):
-        raise HTTPException(status_code=503, detail="File storage unavailable") from None
+    await detach_deletion_sources(db, [material.id])
+    queue_file_deletion(db, material.file_path)
     await db.delete(material)
     await db.commit()
