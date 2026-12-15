@@ -32,6 +32,7 @@ def test_material_upload_and_ownership() -> None:
         assert client.get(f"/api/materials/{material_id}", headers=owner).status_code == 200
         assert client.get(f"/api/materials/{material_id}", headers=stranger).status_code == 404
         assert client.get(f"/api/materials/{material_id}/download", headers=stranger).status_code == 404
+        assert client.get(f"/api/materials/{material_id}/file", headers=stranger).status_code == 404
         assert client.delete(f"/api/materials/{material_id}", headers=stranger).status_code == 404
 
         download = client.get(f"/api/materials/{material_id}/download", headers=owner)
@@ -41,5 +42,9 @@ def test_material_upload_and_ownership() -> None:
         fetched = httpx.get(download.json()["url"].replace("localhost:9000", "host.docker.internal:9000"), headers={"Host": "localhost:9000"})
         assert fetched.status_code == 200, fetched.text
         assert fetched.content == b"Lesson notes"
+        inline = client.get(f"/api/materials/{material_id}/file", headers=owner)
+        assert inline.status_code == 200
+        assert inline.content == b"Lesson notes"
+        assert inline.headers["content-type"].startswith("text/plain")
         assert client.delete(f"/api/materials/{material_id}", headers=owner).status_code == 204
         assert client.get(f"/api/materials/{material_id}", headers=owner).status_code == 404

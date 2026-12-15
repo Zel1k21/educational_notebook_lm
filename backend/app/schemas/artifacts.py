@@ -13,6 +13,7 @@ class ArtifactCreate(BaseModel):
     content: dict
     template_id: UUID | None = None
     project_id: UUID | None = None
+    topic_folder_id: UUID | None = None
 
 
 class ArtifactUpdate(BaseModel):
@@ -32,6 +33,7 @@ class ArtifactResponse(BaseModel):
     id: UUID
     user_id: UUID
     project_id: UUID
+    topic_folder_id: UUID
     title: str
     type: ArtifactType
     content: dict

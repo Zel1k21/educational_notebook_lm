@@ -79,6 +79,9 @@ SCHEMAS: dict[str, dict] = {
     },
 }
 
+for _kind in ("quiz", "presentation", "infographic", "notes", "flashcards", "crossword"):
+    SCHEMAS[_kind]["properties"]["editor_state"] = {"type": "object"}
+
 
 def validate_content(artifact_type: str, content: dict) -> None:
     validator = Draft202012Validator(SCHEMAS[artifact_type])

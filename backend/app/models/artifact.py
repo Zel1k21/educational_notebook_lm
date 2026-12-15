@@ -15,6 +15,7 @@ class Artifact(Base):
         CheckConstraint("revision >= 1", name="ck_artifacts_revision"),
         CheckConstraint("schema_version >= 1", name="ck_artifacts_schema_version"),
         ForeignKeyConstraint(["project_id", "user_id"], ["projects.id", "projects.user_id"], name="fk_artifacts_project_owner", ondelete="RESTRICT"),
+        ForeignKeyConstraint(["topic_folder_id", "project_id", "user_id"], ["topic_folders.id", "topic_folders.project_id", "topic_folders.user_id"], name="fk_artifacts_topic_owner", ondelete="RESTRICT"),
         Index("ix_artifacts_user_created", "user_id", "created_at"),
         Index("ix_artifacts_project_created", "project_id", "created_at"),
     )
@@ -22,6 +23,7 @@ class Artifact(Base):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     project_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    topic_folder_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     type: Mapped[str] = mapped_column(String(30), nullable=False)
     content: Mapped[dict] = mapped_column(JSONB, nullable=False)

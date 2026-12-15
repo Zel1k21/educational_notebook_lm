@@ -12,6 +12,7 @@ from app.services.file_deletion import detach_deletion_sources, queue_file_delet
 from app.repositories.materials import get_owned
 from app.services.storage import storage
 from app.services.projects import resolve_project_id
+from app.services.folders import resolve_topic_id
 
 ALLOWED_TYPES = {
     "application/pdf": "pdf",
@@ -28,8 +29,9 @@ async def require_owned(db: AsyncSession, material_id: UUID, user_id: UUID) -> S
     return material
 
 
-async def create_material(db: AsyncSession, user_id: UUID, title: str, file: UploadFile, project_id: UUID | None = None) -> SourceMaterial:
+async def create_material(db: AsyncSession, user_id: UUID, title: str, file: UploadFile, project_id: UUID | None = None, topic_folder_id: UUID | None = None) -> SourceMaterial:
     selected_project_id = await resolve_project_id(db, user_id, project_id)
+    selected_topic_id = await resolve_topic_id(db, user_id, selected_project_id, topic_folder_id)
     content_type = file.content_type or ""
     file_type = ALLOWED_TYPES.get(content_type)
     if file_type is None:
@@ -55,7 +57,7 @@ async def create_material(db: AsyncSession, user_id: UUID, title: str, file: Upl
     except (BotoCoreError, ClientError, OSError):
         raise HTTPException(status_code=503, detail="File storage unavailable") from None
     material = SourceMaterial(
-        user_id=user_id, project_id=selected_project_id, title=title, original_filename=filename, file_path=key,
+        user_id=user_id, project_id=selected_project_id, topic_folder_id=selected_topic_id, title=title, original_filename=filename, file_path=key,
         file_type=file_type, file_size=len(data), processing_status="pending",
     )
     db.add(material)

@@ -13,6 +13,7 @@ class SourceMaterial(Base):
     __table_args__ = (
         CheckConstraint("file_size >= 0", name="ck_source_materials_file_size"),
         ForeignKeyConstraint(["project_id", "user_id"], ["projects.id", "projects.user_id"], name="fk_source_materials_project_owner", ondelete="RESTRICT"),
+        ForeignKeyConstraint(["topic_folder_id", "project_id", "user_id"], ["topic_folders.id", "topic_folders.project_id", "topic_folders.user_id"], name="fk_source_materials_topic_owner", ondelete="RESTRICT"),
         Index("ix_source_materials_user_created", "user_id", "created_at"),
         Index("ix_source_materials_project_created", "project_id", "created_at"),
     )
@@ -20,6 +21,7 @@ class SourceMaterial(Base):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     project_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    topic_folder_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     original_filename: Mapped[str] = mapped_column(Text, nullable=False)
     file_path: Mapped[str] = mapped_column(Text, unique=True, nullable=False)

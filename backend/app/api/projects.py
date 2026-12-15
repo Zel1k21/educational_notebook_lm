@@ -11,6 +11,8 @@ from app.models.user import User
 from app.repositories.projects import list_owned
 from app.schemas.projects import ProjectCreate, ProjectList, ProjectResponse, ProjectUpdate
 from app.services.projects import delete_project, require_owned
+from app.services.folders import resolve_class_id
+from app.models.topic_folder import TopicFolder
 
 router = APIRouter()
 Db = Annotated[AsyncSession, Depends(get_db)]
@@ -19,8 +21,11 @@ CurrentUser = Annotated[User, Depends(get_current_user)]
 
 @router.post("", response_model=ProjectResponse, status_code=status.HTTP_201_CREATED)
 async def create(data: ProjectCreate, db: Db, user: CurrentUser) -> ProjectResponse:
-    project = Project(user_id=user.id, name=data.name.strip())
+    class_folder_id = await resolve_class_id(db, user.id, data.class_folder_id)
+    project = Project(user_id=user.id, class_folder_id=class_folder_id, name=data.name.strip())
     db.add(project)
+    await db.flush()
+    db.add(TopicFolder(user_id=user.id, project_id=project.id, name="Общие материалы", is_default=True))
     await db.commit()
     await db.refresh(project)
     return project
@@ -41,6 +46,8 @@ async def get_project(project_id: UUID, db: Db, user: CurrentUser) -> ProjectRes
 async def rename(project_id: UUID, data: ProjectUpdate, db: Db, user: CurrentUser) -> ProjectResponse:
     project = await require_owned(db, project_id, user.id, lock=True)
     project.name = data.name.strip()
+    if data.class_folder_id is not None:
+        project.class_folder_id = await resolve_class_id(db, user.id, data.class_folder_id)
     await db.commit()
     await db.refresh(project)
     return project

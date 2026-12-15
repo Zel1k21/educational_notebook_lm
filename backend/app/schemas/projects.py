@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 class ProjectCreate(BaseModel):
     name: str = Field(min_length=1, max_length=255)
+    class_folder_id: UUID | None = None
 
     @field_validator("name")
     @classmethod
@@ -28,6 +29,7 @@ class ProjectResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    class_folder_id: UUID
     name: str
     is_default: bool
     created_at: datetime

@@ -1,0 +1,53 @@
+import json
+from uuid import uuid4
+
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+class FakeResponse:
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"title": "Исправленный тест", "content": {"questions": [{"question": "Сколько будет 3 + 3?", "options": ["5", "6"], "correct_index": 1}]}})}}]}
+
+
+class FakeClient:
+    def __init__(self, **kwargs):
+        pass
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        pass
+
+    async def post(self, *args, **kwargs):
+        return FakeResponse()
+
+
+def test_ai_edit_proposal_can_be_applied(monkeypatch) -> None:
+    monkeypatch.setenv("CLOUDRU_API_KEY", "test-key")
+    monkeypatch.setattr("app.api.artifact_chat.httpx.AsyncClient", FakeClient)
+    with TestClient(app) as client:
+        email = f"artifact-edit-{uuid4()}@example.com"
+        assert client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}).status_code == 201
+        token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        project = client.get("/api/projects", headers=headers).json()["items"][0]
+        topic = client.get(f"/api/projects/{project['id']}/topics", headers=headers).json()["items"][0]
+        artifact = client.post("/api/artifacts", headers=headers, json={"title": "Тест", "type": "quiz", "content": {"questions": [{"question": "2 + 2?", "options": ["3", "4"], "correct_index": 1}]}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
+        response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Замени вопрос"})
+        assert response.status_code == 200, response.text
+        update = response.json()["artifact_update"]
+        update["content"]["editor_state"] = {"kind": "test", "blocks": [{"kind": "question", "prompt": "Сколько будет 3 + 3?"}]}
+        saved = client.put(f"/api/artifacts/{artifact['id']}", headers=headers, json=update)
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["title"] == "Исправленный тест"
+        assert saved.json()["revision"] == artifact["revision"] + 1
+        assert saved.json()["content"]["editor_state"]["blocks"][0]["prompt"] == "Сколько будет 3 + 3?"
+        versions = client.get(f"/api/artifacts/{artifact['id']}/versions", headers=headers).json()
+        assert versions["total"] == 1
+        assert versions["items"][0]["content"]["questions"][0]["question"] == "2 + 2?"

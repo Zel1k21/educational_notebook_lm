@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 import asyncio
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from redis.asyncio import Redis
 from sqlalchemy import text
 from app.api.auth import router as auth_router
@@ -16,6 +17,8 @@ from app.core.database import engine
 from app.core.config import settings
 from app.services.storage import storage
 from app.api.teacher_chat import router as teacher_chat_router
+from app.api.folders import router as folders_router
+from app.api.publications import router as publications_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -34,6 +37,13 @@ app.include_router(generations_router, prefix="/api/generations", tags=["generat
 app.include_router(projects_router, prefix="/api/projects", tags=["projects"])
 app.include_router(artifact_chat_router, prefix="/api/projects", tags=["chat"])
 app.include_router(teacher_chat_router, prefix="/api/projects", tags=["chat"])
+app.include_router(folders_router, prefix="/api", tags=["folders"])
+app.include_router(publications_router, prefix="/api/publications", tags=["publications"])
+
+
+@app.get("/", include_in_schema=False)
+async def frontend() -> FileResponse:
+    return FileResponse("/frontend/rokfor-documents.html")
 
 
 @app.get("/health/live")

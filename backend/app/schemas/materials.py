@@ -9,6 +9,7 @@ class MaterialResponse(BaseModel):
 
     id: UUID
     project_id: UUID
+    topic_folder_id: UUID
     title: str
     original_filename: str
     file_type: str

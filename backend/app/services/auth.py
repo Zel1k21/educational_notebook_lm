@@ -5,6 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models.user import User
 from app.models.project import Project
+from app.models.class_folder import ClassFolder
+from app.models.topic_folder import TopicFolder
 from app.repositories.users import get_by_email
 from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse
 
@@ -17,7 +19,13 @@ async def register(db: AsyncSession, data: RegisterRequest) -> User:
     db.add(user)
     try:
         await db.flush()
-        db.add(Project(user_id=user.id, name="Без названия", is_default=True))
+        class_folder = ClassFolder(user_id=user.id, name="Без класса", is_default=True)
+        db.add(class_folder)
+        await db.flush()
+        project = Project(user_id=user.id, class_folder_id=class_folder.id, name="Без названия", is_default=True)
+        db.add(project)
+        await db.flush()
+        db.add(TopicFolder(user_id=user.id, project_id=project.id, name="Общие материалы", is_default=True))
         await db.commit()
     except IntegrityError:
         await db.rollback()

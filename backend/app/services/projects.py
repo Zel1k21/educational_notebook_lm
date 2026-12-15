@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.artifact import Artifact
 from app.models.generation_job import GenerationJob
 from app.models.project import Project
+from app.models.topic_folder import TopicFolder
 from app.models.source_material import SourceMaterial
 from app.repositories.projects import get_default, get_owned
 from app.services.file_deletion import detach_deletion_sources, queue_file_deletion
@@ -61,8 +62,12 @@ async def delete_project(
     await db.flush()
 
     was_default = project.is_default
+    class_folder_id = project.class_folder_id
     await db.delete(project)
     if was_default:
         await db.flush()
-        db.add(Project(user_id=user_id, name="Без названия", is_default=True))
+        replacement = Project(user_id=user_id, class_folder_id=class_folder_id, name="Без названия", is_default=True)
+        db.add(replacement)
+        await db.flush()
+        db.add(TopicFolder(user_id=user_id, project_id=replacement.id, name="Общие материалы", is_default=True))
     await db.commit()

@@ -9,6 +9,7 @@ from app.core.config import settings
 
 SOURCE_BUCKET = "source-materials"
 ARTIFACT_BUCKET = "artifacts"
+PUBLICATION_BUCKET = "publications"
 
 
 class StorageService:
@@ -33,6 +34,7 @@ class StorageService:
     async def ensure_buckets(self) -> None:
         await asyncio.to_thread(self._ensure_bucket, SOURCE_BUCKET)
         await asyncio.to_thread(self._ensure_bucket, ARTIFACT_BUCKET)
+        await asyncio.to_thread(self._ensure_bucket, PUBLICATION_BUCKET)
 
     async def upload(self, key: str, data: bytes, content_type: str, bucket: str = SOURCE_BUCKET) -> None:
         def operation() -> None:
