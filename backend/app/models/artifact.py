@@ -11,7 +11,7 @@ from app.models.base import Base
 class Artifact(Base):
     __tablename__ = "artifacts"
     __table_args__ = (
-        CheckConstraint("type IN ('quiz', 'presentation', 'infographic', 'notes', 'flashcards', 'crossword')", name="ck_artifacts_type"),
+        CheckConstraint("type IN ('quiz', 'presentation', 'infographic', 'notes', 'flashcards', 'crossword', 'lesson_plan', 'fill_in_the_blank')", name="ck_artifacts_type"),
         CheckConstraint("revision >= 1", name="ck_artifacts_revision"),
         CheckConstraint("schema_version >= 1", name="ck_artifacts_schema_version"),
         ForeignKeyConstraint(["project_id", "user_id"], ["projects.id", "projects.user_id"], name="fk_artifacts_project_owner", ondelete="RESTRICT"),

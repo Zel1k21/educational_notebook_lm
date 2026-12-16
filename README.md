@@ -5,8 +5,10 @@ PostgreSQL 17, MinIO, Redis 7 и отдельный Celery worker. Демонс�
 HTML-страница находится в `frontend/`; генерация работает через тестовый
 адаптер или Cloud.ru.
 
-Страница доступна через API по `http://localhost:8000/`. Авторизация и
-иерархия классов, предметов и тем используют серверное API. Документы редактора
+Страница доступна через API по `http://localhost:8000/`. Форма входа позволяет
+создать аккаунт; после регистрации пользователь входит автоматически.
+Авторизация и иерархия классов, предметов и тем используют серверное API.
+Документы редактора
 сохраняются в состоянии темы на сервере. В серверных темах источники загружаются
 в MinIO, а генерация шести типов материалов и чат ассистента вызывают API.
 Команды на изменение готового артефакта проходят через ИИ-редактор и сохраняют
@@ -178,7 +180,7 @@ MinIO frontend не нужны. Для редактирования отправ
 `GET /api/artifacts/{id}/versions`; восстановление:
 `POST /api/artifacts/{id}/restore` с `revision` и `version_number`.
 Временный контракт JSON для `quiz`, `presentation`, `infographic`, `notes`,
-`flashcards`, `crossword` описан в
+`flashcards`, `crossword`, `lesson_plan`, `fill_in_the_blank` описан в
 [`backend/ARTIFACT_SCHEMAS.md`](backend/ARTIFACT_SCHEMAS.md). Текущий
 `schema_version` — 1. Неверный JSON возвращает 422.
 
@@ -190,6 +192,11 @@ MinIO frontend не нужны. Для редактирования отправ
 
 Затем опрашивайте `GET /api/generations/{id}` до статуса `completed` или
 `failed`. При успехе `artifact_id` указывает на новый артефакт.
+
+Для правки через ИИ вызовите `POST /api/projects/{project_id}/artifacts/{artifact_id}/edit`.
+Поле `mode` принимает `edit`, `regenerate` или `harder`; два последних режима
+требуют существенного изменения содержания. Ответ содержит `artifact_update`,
+который клиент сохраняет через `PUT /api/artifacts/{artifact_id}`.
 
 ## Инструкция для AI-разработчика
 

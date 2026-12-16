@@ -1,7 +1,10 @@
 import base64
 import json
+import logging
 import os
+from difflib import SequenceMatcher
 from pathlib import Path, PurePosixPath
+from typing import Literal
 from uuid import UUID
 
 import httpx
@@ -18,6 +21,7 @@ from app.services.projects import require_owned as require_project
 
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "edit_artifact.json"
 MIME_BY_EXT = {f".{kind}": mime for mime, kind in ALLOWED_TYPES.items()}
 CHAT_URL = "https://foundation-models.api.cloud.ru/v1/chat/completions"
@@ -25,12 +29,40 @@ CHAT_URL = "https://foundation-models.api.cloud.ru/v1/chat/completions"
 
 class ArtifactEditRequest(ChatRequest):
     source_material_ids: list[UUID] = Field(default_factory=list, max_length=4)
+    mode: Literal["edit", "regenerate", "harder"] = "edit"
 
 
 class ArtifactEditResponse(BaseModel):
     artifact_id: UUID
     reply: str
     artifact_update: ArtifactUpdate
+
+
+def _main_texts(artifact_type: str, content: dict) -> list[str]:
+    fields = {
+        "quiz": ("questions", "question"),
+        "flashcards": ("cards", "front"),
+        "presentation": ("slides", "body"),
+        "notes": ("sections", "body"),
+        "infographic": ("sections", "text"),
+        "crossword": ("clues", "clue"),
+        "lesson_plan": ("stages", "activity"),
+        "fill_in_the_blank": ("tasks", "text"),
+    }
+    collection, field = fields[artifact_type]
+    return [str(item[field]).strip().lower() for item in content[collection]]
+
+
+def _substantial_change(artifact_type: str, before: dict, after: dict, mode: str) -> bool:
+    old = _main_texts(artifact_type, before)
+    new = _main_texts(artifact_type, after)
+    if not new or old == new:
+        return False
+    if mode == "edit":
+        return True
+    changed = sum(SequenceMatcher(None, a, b).ratio() < 0.82 for a, b in zip(old, new))
+    changed += abs(len(old) - len(new))
+    return changed >= max(1, (len(old) + 1) // 2)
 
 
 @router.post("/{project_id}/artifacts/{artifact_id}/edit", response_model=ArtifactEditResponse)
@@ -76,14 +108,22 @@ async def edit_artifact_in_chat(
             })
 
     template = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
-    schema = json.dumps(SCHEMAS[artifact.type], ensure_ascii=False)
-    messages = [{"role": "system", "content": template["system_prompt"] + "\nСхема поля content: " + schema}]
+    schema_dict = {**SCHEMAS[artifact.type], "properties": {key: value for key, value in SCHEMAS[artifact.type]["properties"].items() if key != "editor_state"}}
+    schema = json.dumps(schema_dict, ensure_ascii=False)
+    mode_instruction = {
+        "edit": "",
+        "regenerate": "Создай содержательно новую версию всего материала. Замени не менее половины основных вопросов, заданий или объяснений. Используй другие примеры и формулировки; сохранение прежнего текста недопустимо.",
+        "harder": "Повышай сложность всего материала: добавь многошаговое рассуждение, сравнение или применение знаний в новой ситуации. Замени не менее половины основных заданий или объяснений более сложными. Простая перестановка слов недопустима.",
+    }[data.mode]
+    gap_instruction = "\nДля заданий с пропусками каждый ответ внутри [[...]] должен быть одним словом или целым числом без пробелов и знаков препинания. В каждом задании от 1 до 8 таких ответов, текст задания не короче 20 символов." if artifact.type == "fill_in_the_blank" else ""
+    messages = [{"role": "system", "content": template["system_prompt"] + "\n" + mode_instruction + gap_instruction + "\nНе возвращай поле editor_state. Схема поля content: " + schema}]
     messages.extend(turn.model_dump() for turn in data.history)
     instruction = json.dumps({
         "instruction": data.message,
         "type": artifact.type,
         "title": artifact.title,
-        "current_content": artifact.content,
+        "current_content": {key: value for key, value in artifact.content.items() if key != "editor_state"},
+        "mode": data.mode,
         "source_text": data.source_text,
     }, ensure_ascii=False)
     parts.append({"type": "text", "text": instruction})
@@ -91,31 +131,45 @@ async def edit_artifact_in_chat(
 
     try:
         async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(
-                CHAT_URL,
-                headers={"Authorization": f"Bearer {key}"},
-                json={
-                    "model": os.getenv("CLOUDRU_MODEL", "openai/gpt-6-luna"),
-                    "messages": messages,
-                    "max_completion_tokens": 8000,
-                },
-            )
-            response.raise_for_status()
-        choice = response.json()["choices"][0]
-        if choice.get("finish_reason") == "length":
-            raise ValueError("Incomplete artifact")
-        raw = choice["message"]["content"].strip()
-        lines = raw.splitlines()
-        if len(lines) >= 3 and lines[0].strip().lower() in {"```", "```json"} and lines[-1].strip() == "```":
-            raw = "\n".join(lines[1:-1])
-        result = json.loads(raw)
-        update = ArtifactUpdate(
-            revision=artifact.revision, title=result["title"], content=result["content"]
-        )
-        validate_content(artifact.type, update.content)
+            for attempt in range(3):
+                response = await client.post(
+                    CHAT_URL,
+                    headers={"Authorization": f"Bearer {key}"},
+                    json={
+                        "model": os.getenv("CLOUDRU_MODEL", "openai/gpt-6-luna"),
+                        "messages": messages,
+                        "max_completion_tokens": 8000,
+                    },
+                )
+                response.raise_for_status()
+                choice = response.json()["choices"][0]
+                if choice.get("finish_reason") == "length":
+                    raise ValueError("Incomplete artifact")
+                raw = choice["message"]["content"].strip()
+                lines = raw.splitlines()
+                if len(lines) >= 3 and lines[0].strip().lower() in {"```", "```json"} and lines[-1].strip() == "```":
+                    raw = "\n".join(lines[1:-1])
+                try:
+                    result = json.loads(raw)
+                    update = ArtifactUpdate(revision=artifact.revision, title=result["title"], content=result["content"])
+                    validate_content(artifact.type, update.content)
+                    if not _substantial_change(artifact.type, artifact.content, update.content, data.mode):
+                        raise ValueError("Основные части материала почти не изменились")
+                except (ValueError, HTTPException, KeyError, TypeError, AttributeError) as exc:
+                    if attempt == 2:
+                        raise
+                    detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
+                    messages.append({"role": "assistant", "content": raw})
+                    messages.append({"role": "user", "content": f"Исправь предыдущий ответ: {detail}. Верни полный JSON по схеме. Для пропусков используй только отдельные слова или целые числа внутри [[...]], без пробелов и знаков."})
+                    continue
+                break
+            else:
+                raise ValueError("Model returned unchanged content")
     except httpx.TimeoutException:
         raise HTTPException(504, "Модель не ответила вовремя.") from None
-    except (httpx.HTTPError, HTTPException, ValueError, KeyError, IndexError, TypeError, AttributeError):
+    except (httpx.HTTPError, HTTPException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
+        logger.warning("Artifact edit failed: type=%s mode=%s reason=%s detail=%s", artifact.type, data.mode, type(exc).__name__, detail[:300])
         raise HTTPException(502, "Не удалось получить правку в формате артефакта.") from None
 
     return ArtifactEditResponse(

@@ -23,6 +23,10 @@ class TestGenerationProvider:
             content = {"sections": [{"heading": title, "body": "Тестовый конспект. Замените адаптер для реальной генерации."}]}
         elif artifact_type == "flashcards":
             content = {"cards": [{"front": f"Что вы знаете о теме «{title}»?", "back": "Тестовый ответ."}]}
+        elif artifact_type == "lesson_plan":
+            content = {"title": title, "objectives": [f"Объяснить основные понятия темы «{title}»"], "stages": [{"title": "Введение", "duration_minutes": 10, "activity": "Учитель объясняет тему, ученики задают вопросы."}, {"title": "Практика", "duration_minutes": 35, "activity": "Ученики выполняют задания по теме и обсуждают ответы."}]}
+        elif artifact_type == "fill_in_the_blank":
+            content = {"tasks": [{"text": f"Изучаем тему «{title}». Вставьте [[термин]] в подходящее место и объясните его значение.", "bank": True}]}
         else:
             content = {"grid": ["КОТ", "И##", "Т##"], "clues": [
                 {"number": 1, "direction": "across", "row": 0, "col": 0, "clue": "Тестовое слово по горизонтали", "answer": "КОТ"},

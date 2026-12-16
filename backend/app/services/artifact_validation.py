@@ -77,9 +77,19 @@ SCHEMAS: dict[str, dict] = {
             },
         },
     },
+    "fill_in_the_blank": {
+        "type": "object", "required": ["tasks"], "additionalProperties": False,
+        "properties": {"tasks": {"type": "array", "minItems": 1, "maxItems": 12, "items": {
+            "type": "object", "required": ["text", "bank"], "additionalProperties": False,
+            "properties": {
+                "text": {"type": "string", "minLength": 20, "pattern": "\\[\\[[^\\[\\]]+\\]\\]"},
+                "bank": {"type": "boolean"},
+            },
+        }}},
+    },
 }
 
-for _kind in ("quiz", "presentation", "infographic", "notes", "flashcards", "crossword"):
+for _kind in ("quiz", "presentation", "infographic", "notes", "flashcards", "crossword", "lesson_plan", "fill_in_the_blank"):
     SCHEMAS[_kind]["properties"]["editor_state"] = {"type": "object"}
 
 
@@ -110,3 +120,10 @@ def validate_content(artifact_type: str, content: dict) -> None:
                 col = clue["col"] + (offset if clue["direction"] == "across" else 0)
                 if row >= len(grid) or col >= width or grid[row][col] != letter:
                     raise HTTPException(status_code=422, detail=f"Invalid artifact content at clues.{index}: answer does not match grid")
+    if artifact_type == "fill_in_the_blank":
+        import re
+
+        for index, task in enumerate(content["tasks"]):
+            matches = re.findall(r"\[\[([^\[\]]+)\]\]", task["text"])
+            if not 1 <= len(matches) <= 8 or any(not re.fullmatch(r"[^\W_]+(?:[-’'][^\W_]+)*", answer, re.UNICODE) for answer in matches):
+                raise HTTPException(status_code=422, detail=f"Invalid artifact content at tasks.{index}.text")

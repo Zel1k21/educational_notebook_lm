@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.api.artifact_chat import _substantial_change
 
 
 class FakeResponse:
@@ -51,3 +52,45 @@ def test_ai_edit_proposal_can_be_applied(monkeypatch) -> None:
         versions = client.get(f"/api/artifacts/{artifact['id']}/versions", headers=headers).json()
         assert versions["total"] == 1
         assert versions["items"][0]["content"]["questions"][0]["question"] == "2 + 2?"
+
+
+def test_regeneration_rejects_near_identical_question() -> None:
+    before = {"questions": [{"question": "Сколько будет 2 + 2?", "options": ["3", "4"], "correct_index": 1}]}
+    near = {"questions": [{"question": "Сколько будет 2 + 2?!", "options": ["3", "4"], "correct_index": 1}]}
+    different = {"questions": [{"question": "Объясни, почему сумма двух чётных чисел чётная", "options": ["Сумма кратна двум", "Сумма нечётная"], "correct_index": 0}]}
+    assert not _substantial_change("quiz", before, near, "regenerate")
+    assert _substantial_change("quiz", before, different, "regenerate")
+
+
+def test_fill_in_the_blank_edit_retries_invalid_gap(monkeypatch) -> None:
+    monkeypatch.setenv("CLOUDRU_API_KEY", "test-key")
+    attempts = []
+
+    class RetryClient(FakeClient):
+        async def post(self, *args, **kwargs):
+            attempts.append(kwargs["json"]["messages"])
+            text = (
+                "Сложение объединяет [[несколько слов]] в одном выражении."
+                if len(attempts) == 1 else
+                "Вычисли сумму, затем [[проверь]] полученный ответ."
+            )
+
+            class Response(FakeResponse):
+                def json(self):
+                    return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"title": "Пропуски", "content": {"tasks": [{"text": text, "bank": False}]}})}}]}
+
+            return Response()
+
+    monkeypatch.setattr("app.api.artifact_chat.httpx.AsyncClient", RetryClient)
+    with TestClient(app) as client:
+        email = f"fill-edit-{uuid4()}@example.com"
+        assert client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}).status_code == 201
+        token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        project = client.get("/api/projects", headers=headers).json()["items"][0]
+        topic = client.get(f"/api/projects/{project['id']}/topics", headers=headers).json()["items"][0]
+        artifact = client.post("/api/artifacts", headers=headers, json={"title": "Пропуски", "type": "fill_in_the_blank", "content": {"tasks": [{"text": "Сложение [[объединяет]] несколько количеств в одно.", "bank": False}]}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
+        response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Перегенерируй задания", "mode": "regenerate"})
+        assert response.status_code == 200, response.text
+        assert len(attempts) == 2
+        assert response.json()["artifact_update"]["content"]["tasks"][0]["text"] == "Вычисли сумму, затем [[проверь]] полученный ответ."

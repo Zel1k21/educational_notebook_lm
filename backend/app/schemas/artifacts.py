@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-ArtifactType = Literal["quiz", "presentation", "infographic", "notes", "flashcards", "crossword"]
+ArtifactType = Literal["quiz", "presentation", "infographic", "notes", "flashcards", "crossword", "lesson_plan", "fill_in_the_blank"]
 
 
 class ArtifactCreate(BaseModel):

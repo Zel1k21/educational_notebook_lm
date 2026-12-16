@@ -87,7 +87,7 @@ async def generate_artifact(
                     {"role": "user", "content": user_content},
                 ],
                 "temperature": prompt["temperature"],
-                "max_completion_tokens": 2000,
+                "max_completion_tokens": 3500 if artifact_type in {"lesson_plan", "fill_in_the_blank"} else 2000,
             },
         )
         response.raise_for_status()

@@ -11,7 +11,7 @@ from app.models.base import Base
 class GenerationJob(Base):
     __tablename__ = "generation_jobs"
     __table_args__ = (
-        CheckConstraint("type IN ('quiz', 'presentation', 'infographic', 'notes', 'flashcards', 'crossword')", name="ck_generation_jobs_type"),
+        CheckConstraint("type IN ('quiz', 'presentation', 'infographic', 'notes', 'flashcards', 'crossword', 'lesson_plan', 'fill_in_the_blank')", name="ck_generation_jobs_type"),
         CheckConstraint("status IN ('queued', 'processing', 'completed', 'failed')", name="ck_generation_jobs_status"),
         ForeignKeyConstraint(["project_id", "user_id"], ["projects.id", "projects.user_id"], name="fk_generation_jobs_project_owner", ondelete="RESTRICT"),
         ForeignKeyConstraint(["topic_folder_id", "project_id", "user_id"], ["topic_folders.id", "topic_folders.project_id", "topic_folders.user_id"], name="fk_generation_jobs_topic_owner", ondelete="RESTRICT"),
