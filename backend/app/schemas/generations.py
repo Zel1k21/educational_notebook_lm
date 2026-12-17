@@ -28,6 +28,7 @@ class GenerationResponse(BaseModel):
     project_id: UUID
     topic_folder_id: UUID
     artifact_id: UUID | None
+    result_artifact_ids: list[UUID] = Field(default_factory=list)
     type: ArtifactType
     source_material_ids: list[UUID]
     parameters: dict

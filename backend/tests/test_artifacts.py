@@ -22,6 +22,8 @@ def test_artifact_lifecycle_and_ownership() -> None:
     with TestClient(app) as client:
         owner = auth_headers(client)
         stranger = auth_headers(client)
+        project_id = client.get("/api/projects", headers=owner).json()["items"][0]["id"]
+        assert client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Тема"}).status_code == 201
         assert client.get("/api/templates", headers=owner).status_code == 200
         assert client.get("/api/templates").status_code == 401
 

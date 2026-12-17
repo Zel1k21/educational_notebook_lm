@@ -33,8 +33,7 @@ def test_class_subject_topic_hierarchy() -> None:
         assert client.post("/api/projects", headers=stranger, json={"name": "Чужой", "class_folder_id": class_id}).status_code == 404
 
         topics = client.get(f"/api/projects/{project_id}/topics", headers=owner).json()
-        assert topics["total"] == 1
-        assert topics["items"][0]["is_default"] is True
+        assert topics["total"] == 0
         topic = client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Уравнения"})
         assert topic.status_code == 201, topic.text
         topic_id = topic.json()["id"]
@@ -79,3 +78,61 @@ def test_class_subject_topic_hierarchy() -> None:
             "title": "Чужой", "type": "quiz", "project_id": project_id, "topic_folder_id": topic_id,
             "content": {"questions": [{"question": "2 + 2?", "options": ["3", "4"], "correct_index": 1}]},
         }).status_code == 404
+
+
+def test_delete_populated_hierarchy() -> None:
+    with TestClient(app) as client:
+        owner = account(client)
+        classroom = client.post("/api/classes", headers=owner, json={"name": "8 класс"}).json()
+        class_id = classroom["id"]
+
+        def create_subject_with_material(name: str) -> tuple[str, str, str]:
+            project = client.post("/api/projects", headers=owner, json={"name": name, "class_folder_id": class_id}).json()
+            project_id = project["id"]
+            topic = client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Тема"}).json()
+            topic_id = topic["id"]
+            material = client.post("/api/materials", headers=owner, data={"title": "Источник", "project_id": project_id, "topic_folder_id": topic_id}, files={"file": ("source.txt", b"Source text", "text/plain")})
+            assert material.status_code == 201, material.text
+            return project_id, topic_id, material.json()["id"]
+
+        project_id, topic_id, material_id = create_subject_with_material("Алгебра")
+        publication = client.post("/api/publications", headers=owner, json={"project_id": project_id, "topic_folder_id": topic_id, "document_key": "lesson", "html": "<h1>Lesson</h1>"})
+        assert publication.status_code == 200, publication.text
+        token = publication.json()["token"]
+        assert client.delete(f"/api/projects/{project_id}/topics/{topic_id}", headers=owner).status_code == 409
+        assert client.delete(f"/api/projects/{project_id}/topics/{topic_id}?with_contents=true", headers=owner).status_code == 204
+        assert client.get(f"/api/materials/{material_id}", headers=owner).status_code == 404
+        assert client.get(f"/api/publications/{token}/file").status_code == 404
+        assert client.delete(f"/api/projects/{project_id}", headers=owner).status_code == 204
+
+        project_id, topic_id, material_id = create_subject_with_material("Геометрия")
+        publication = client.post("/api/publications", headers=owner, json={"project_id": project_id, "topic_folder_id": topic_id, "document_key": "lesson", "html": "<h1>Geometry</h1>"})
+        assert publication.status_code == 200
+        token = publication.json()["token"]
+        assert client.delete(f"/api/projects/{project_id}", headers=owner).status_code == 409
+        assert client.delete(f"/api/projects/{project_id}?with_contents=true", headers=owner).status_code == 204
+        assert client.get(f"/api/materials/{material_id}", headers=owner).status_code == 404
+        assert client.get(f"/api/publications/{token}/file").status_code == 404
+
+        project_id, topic_id, material_id = create_subject_with_material("Физика")
+        assert client.delete(f"/api/classes/{class_id}", headers=owner).status_code == 409
+        assert client.delete(f"/api/classes/{class_id}?with_contents=true", headers=owner).status_code == 204
+        assert client.get(f"/api/materials/{material_id}", headers=owner).status_code == 404
+        assert all(item["id"] != class_id for item in client.get("/api/classes", headers=owner).json()["items"])
+
+
+def test_delete_populated_default_class_recreates_defaults() -> None:
+    with TestClient(app) as client:
+        owner = account(client)
+        class_id = client.get("/api/classes", headers=owner).json()["items"][0]["id"]
+        project_id = client.get("/api/projects", headers=owner).json()["items"][0]["id"]
+        topic_id = client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Тема"}).json()["id"]
+        material = client.post("/api/materials", headers=owner, data={"title": "Источник", "project_id": project_id, "topic_folder_id": topic_id}, files={"file": ("source.txt", b"Source text", "text/plain")})
+        assert material.status_code == 201
+        assert client.delete(f"/api/classes/{class_id}?with_contents=true", headers=owner).status_code == 204
+        classes = client.get("/api/classes", headers=owner).json()["items"]
+        projects = client.get("/api/projects", headers=owner).json()["items"]
+        assert len(classes) == len(projects) == 1
+        assert classes[0]["id"] != class_id and classes[0]["is_default"]
+        assert projects[0]["id"] != project_id and projects[0]["class_folder_id"] == classes[0]["id"]
+        assert client.get(f"/api/materials/{material.json()['id']}", headers=owner).status_code == 404

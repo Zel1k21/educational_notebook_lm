@@ -56,7 +56,7 @@ async def require_owned(db: AsyncSession, job_id: UUID, user_id: UUID) -> Genera
 async def to_response(db: AsyncSession, job: GenerationJob) -> GenerationResponse:
     sources = await source_ids(db, [job.id])
     return GenerationResponse(
-        id=job.id, user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, artifact_id=job.artifact_id, type=job.type,
+        id=job.id, user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, artifact_id=job.artifact_id, result_artifact_ids=job.result_artifact_ids, type=job.type,
         source_material_ids=sources[job.id], parameters=job.parameters, status=job.status,
         error_message=job.error_message, created_at=job.created_at, completed_at=job.completed_at,
     )

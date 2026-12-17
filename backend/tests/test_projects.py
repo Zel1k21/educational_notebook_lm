@@ -29,6 +29,8 @@ def test_projects_organize_materials_and_artifacts() -> None:
         created = client.post("/api/projects", headers=owner, json={"name": "Geometry"})
         assert created.status_code == 201, created.text
         project_id = created.json()["id"]
+        assert client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Тема"}).status_code == 201
+        assert client.post(f"/api/projects/{default_id}/topics", headers=owner, json={"name": "Тема"}).status_code == 201
         assert client.get(f"/api/projects/{project_id}", headers=stranger).status_code == 404
         assert client.patch(f"/api/projects/{project_id}", headers=owner, json={"name": "Geometry 7"}).json()["name"] == "Geometry 7"
 
@@ -49,6 +51,27 @@ def test_projects_organize_materials_and_artifacts() -> None:
         assert wrong_project.status_code == 422
         assert client.patch(f"/api/materials/{material_id}/project", headers=owner, json={"project_id": default_id}).json()["project_id"] == default_id
         assert client.patch(f"/api/artifacts/{artifact_id}/project", headers=owner, json={"project_id": default_id}).json()["project_id"] == default_id
+        topic_id = client.get(f"/api/projects/{project_id}/topics", headers=owner).json()["items"][0]["id"]
+        assert client.delete(f"/api/projects/{project_id}/topics/{topic_id}", headers=owner).status_code == 204
         assert client.delete(f"/api/projects/{project_id}", headers=owner).status_code == 204
         assert client.get(f"/api/projects/{project_id}", headers=owner).status_code == 404
         assert client.delete(f"/api/materials/{material_id}", headers=owner).status_code == 204
+
+
+def test_class_and_subject_can_be_renamed_and_deleted_when_empty() -> None:
+    with TestClient(app) as client:
+        owner = headers(client)
+        other = headers(client)
+        classroom = client.post("/api/classes", headers=owner, json={"name": "6 класс"}).json()
+        class_id = classroom["id"]
+        assert client.patch(f"/api/classes/{class_id}", headers=other, json={"name": "Чужой"}).status_code == 404
+        assert client.patch(f"/api/classes/{class_id}", headers=owner, json={"name": "7 класс"}).json()["name"] == "7 класс"
+        subject = client.post("/api/projects", headers=owner, json={"name": "Алгебра", "class_folder_id": class_id}).json()
+        project_id = subject["id"]
+        assert client.patch(f"/api/projects/{project_id}", headers=owner, json={"name": "Математика"}).json()["name"] == "Математика"
+        assert client.delete(f"/api/classes/{class_id}", headers=owner).status_code == 409
+        topic = client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Дроби"}).json()
+        assert client.delete(f"/api/projects/{project_id}", headers=owner).status_code == 409
+        assert client.delete(f"/api/projects/{project_id}/topics/{topic['id']}", headers=owner).status_code == 204
+        assert client.delete(f"/api/projects/{project_id}", headers=owner).status_code == 204
+        assert client.delete(f"/api/classes/{class_id}", headers=owner).status_code == 204

@@ -19,6 +19,7 @@ ATTACHMENT_TYPES = {
     ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 }
+IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 
 
 async def generate_artifact(
@@ -39,8 +40,8 @@ async def generate_artifact(
         name = PurePosixPath(filename.replace("\\", "/")).name
         extension = PurePosixPath(name).suffix.lower()
 
-        if extension != ".txt" and extension not in ATTACHMENT_TYPES:
-            raise ValueError(f"{name}: поддерживаются PDF, DOCX, PPTX и TXT")
+        if extension != ".txt" and extension not in ATTACHMENT_TYPES and extension not in IMAGE_TYPES:
+            raise ValueError(f"{name}: формат источника не поддерживается")
         if not data:
             raise ValueError(f"{name}: файл пуст")
 
@@ -49,6 +50,11 @@ async def generate_artifact(
             if not text:
                 raise ValueError(f"{name}: в файле не найден текст")
             source_parts.append(f"Документ: {name}\n{text}")
+        elif extension in IMAGE_TYPES:
+            mime_type = IMAGE_TYPES[extension]
+            encoded = base64.b64encode(data).decode("ascii")
+            attachments.append({"type": "image_url", "image_url": {"url": f"data:{mime_type};base64,{encoded}"}})
+            source_parts.append(f"Рассмотри исходное изображение: {name}")
         else:
             mime_type = ATTACHMENT_TYPES[extension]
             encoded = base64.b64encode(data).decode("ascii")
@@ -67,7 +73,14 @@ async def generate_artifact(
         word_count = parameters.get("word_count", defaults["word_count"])
         schema = json.dumps(crossword_words_schema(word_count), ensure_ascii=False)
     else:
-        schema = json.dumps(SCHEMAS[artifact_type], ensure_ascii=False)
+        schema_dict = json.loads(json.dumps(SCHEMAS[artifact_type]))
+        schema_dict["properties"].pop("editor_state", None)
+        if artifact_type == "lesson_plan":
+            schema_dict["required"].append("recommended_materials")
+            stage_properties = schema_dict["properties"]["stages"]["items"]["properties"]
+            stage_properties.pop("start_minute", None)
+            stage_properties.pop("end_minute", None)
+        schema = json.dumps(schema_dict, ensure_ascii=False)
 
     user_content = prompt["user_prompt"]
     if attachments:

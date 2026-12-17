@@ -10,7 +10,7 @@ from sqlalchemy.pool import NullPool
 from app.celery_app import celery_app
 from app.core.config import settings
 from app.models.pending_file_deletion import PendingFileDeletion
-from app.services.storage import storage
+from app.services.storage import PUBLICATION_BUCKET, storage
 
 
 logger = logging.getLogger(__name__)
@@ -30,7 +30,11 @@ async def process_file_deletions() -> None:
             )
             for pending in rows:
                 try:
-                    await storage.delete(pending.file_path)
+                    path = pending.file_path
+                    if path.startswith(f"{PUBLICATION_BUCKET}:"):
+                        await storage.delete(path[len(PUBLICATION_BUCKET) + 1:], PUBLICATION_BUCKET)
+                    else:
+                        await storage.delete(path)
                 except (BotoCoreError, ClientError, OSError):
                     pending.retry_at = datetime.now(timezone.utc) + timedelta(minutes=1)
                     logger.warning("MinIO file deletion failed; will retry")

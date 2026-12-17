@@ -16,9 +16,14 @@ def headers(client: TestClient) -> dict[str, str]:
 
 
 def test_generation_job_lifecycle(monkeypatch) -> None:
+    monkeypatch.setattr("app.api.generations.run_generation.apply_async", lambda **kwargs: None)
     with TestClient(app) as client:
         owner = headers(client)
         stranger = headers(client)
+        project_id = client.get("/api/projects", headers=owner).json()["items"][0]["id"]
+        assert client.post(f"/api/projects/{project_id}/topics", headers=owner, json={"name": "Тема"}).status_code == 201
+        stranger_project_id = client.get("/api/projects", headers=stranger).json()["items"][0]["id"]
+        assert client.post(f"/api/projects/{stranger_project_id}/topics", headers=stranger, json={"name": "Тема"}).status_code == 201
         uploaded = client.post("/api/materials", headers=owner, data={"title": "Algebra"}, files={"file": ("notes.txt", b"Algebra notes", "text/plain")})
         assert uploaded.status_code == 201, uploaded.text
         source_id = uploaded.json()["id"]

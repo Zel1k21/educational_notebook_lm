@@ -52,7 +52,9 @@ async def process_generation(job_id: UUID) -> None:
                     ):
                         raise ValueError("Source material no longer belongs to the project")
                     titles = [material.title for material in materials]
-                    if os.getenv("GENERATION_PROVIDER", "test") == "cloudru":
+                    cloudru = os.getenv("GENERATION_PROVIDER", "test") == "cloudru"
+                    files = None
+                    if cloudru:
                         from app.services.cloudru_client import generate_artifact
 
                         files = await read_project_files(materials)
@@ -60,18 +62,55 @@ async def process_generation(job_id: UUID) -> None:
                     else:
                         content = await provider.generate(job.type, titles, job.parameters)
                     validate_content(job.type, content)
+                    generated = [(job.type, content)]
+                    if job.type == "lesson_plan":
+                        recommendations = content.get("recommended_materials")
+                        if recommendations is None or len(recommendations) != 2:
+                            raise ValueError("Lesson plan must recommend exactly two materials")
+                        duration = int(job.parameters.get("duration_minutes", 45))
+                        stages = content["stages"]
+                        remaining = duration - sum(stage["duration_minutes"] for stage in stages[:-1])
+                        if remaining < 1:
+                            raise ValueError("Lesson plan stages exceed the lesson duration")
+                        stages[-1]["duration_minutes"] = remaining
+                        minute = 0
+                        for stage in stages:
+                            stage["start_minute"] = minute
+                            minute += stage["duration_minutes"]
+                            stage["end_minute"] = minute
+                        validate_content("lesson_plan", content)
+                        brief = "Тема урока: " + content["title"] + "\nЦели урока: " + "; ".join(content["objectives"])
+                        for item in recommendations:
+                            kind = item["type"]
+                            if cloudru:
+                                companion = await generate_artifact(kind, job.parameters, source_text=brief, files=files)
+                            else:
+                                companion = await provider.generate(kind, titles, job.parameters)
+                            validate_content(kind, companion)
+                            generated.append((kind, companion))
 
                     locked_job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())
                     if locked_job is None or locked_job.artifact_id is not None or locked_job.status == "completed":
                         return
-                    artifact_title = content.get("title") if job.type == "lesson_plan" else None
-                    if not artifact_title:
-                        label = "Задания с пропусками" if job.type == "fill_in_the_blank" else job.type.capitalize()
-                        artifact_title = f"{label}: {titles[0]}"
-                    artifact = Artifact(user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, title=artifact_title, type=job.type, content=content)
-                    db.add(artifact)
+                    labels = {
+                        "quiz": "Тест", "presentation": "Презентация", "infographic": "Инфографика",
+                        "notes": "Конспект", "flashcards": "Карточки", "crossword": "Кроссворд",
+                        "lesson_plan": "План урока", "fill_in_the_blank": "Задания с пропусками",
+                    }
+                    topic = str(job.parameters.get("topic") or "").strip()
+                    if not topic or topic.lower() in {"без названия", "новая папка", "определи по материалу"}:
+                        topic = titles[0]
+                    if job.type == "lesson_plan" and content.get("title"):
+                        topic = content["title"]
+                    artifacts = []
+                    for kind, generated_content in generated:
+                        artifact_title = f"{labels[kind]}: {topic}"[:255]
+                        artifact = Artifact(user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, title=artifact_title, type=kind, content=generated_content)
+                        db.add(artifact)
+                        artifacts.append(artifact)
                     await db.flush()
-                    locked_job.artifact_id = artifact.id
+                    locked_job.artifact_id = artifacts[0].id
+                    locked_job.result_artifact_ids = [str(artifact.id) for artifact in artifacts]
                     locked_job.status = "completed"
                     locked_job.completed_at = datetime.now(timezone.utc)
                     locked_job.error_message = None

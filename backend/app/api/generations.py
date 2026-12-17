@@ -42,7 +42,7 @@ async def list_jobs(db: Db, user: CurrentUser, limit: Annotated[int, Query(ge=1,
     jobs, total = await list_owned(db, user.id, limit, offset, project_id, topic_folder_id)
     sources = await source_ids(db, [job.id for job in jobs])
     return GenerationList(items=[GenerationResponse(
-        id=job.id, user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, artifact_id=job.artifact_id, type=job.type,
+        id=job.id, user_id=job.user_id, project_id=job.project_id, topic_folder_id=job.topic_folder_id, artifact_id=job.artifact_id, result_artifact_ids=job.result_artifact_ids, type=job.type,
         source_material_ids=sources[job.id], parameters=job.parameters, status=job.status,
         error_message=job.error_message, created_at=job.created_at, completed_at=job.completed_at,
     ) for job in jobs], total=total, limit=limit, offset=offset)

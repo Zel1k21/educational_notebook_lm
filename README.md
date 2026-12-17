@@ -191,7 +191,10 @@ MinIO frontend не нужны. Для редактирования отправ
 ```
 
 Затем опрашивайте `GET /api/generations/{id}` до статуса `completed` или
-`failed`. При успехе `artifact_id` указывает на новый артефакт.
+`failed`. При успехе `artifact_id` указывает на основной артефакт.
+`result_artifact_ids` перечисляет все созданные артефакты. Для `lesson_plan`
+это план урока и два дополнительных материала в порядке выбора ИИ; задача
+переходит в `completed` только после создания всех трёх.
 
 Для правки через ИИ вызовите `POST /api/projects/{project_id}/artifacts/{artifact_id}/edit`.
 Поле `mode` принимает `edit`, `regenerate` или `harder`; два последних режима

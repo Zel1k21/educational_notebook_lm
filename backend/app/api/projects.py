@@ -12,7 +12,6 @@ from app.repositories.projects import list_owned
 from app.schemas.projects import ProjectCreate, ProjectList, ProjectResponse, ProjectUpdate
 from app.services.projects import delete_project, require_owned
 from app.services.folders import resolve_class_id
-from app.models.topic_folder import TopicFolder
 
 router = APIRouter()
 Db = Annotated[AsyncSession, Depends(get_db)]
@@ -25,7 +24,6 @@ async def create(data: ProjectCreate, db: Db, user: CurrentUser) -> ProjectRespo
     project = Project(user_id=user.id, class_folder_id=class_folder_id, name=data.name.strip())
     db.add(project)
     await db.flush()
-    db.add(TopicFolder(user_id=user.id, project_id=project.id, name="Общие материалы", is_default=True))
     await db.commit()
     await db.refresh(project)
     return project

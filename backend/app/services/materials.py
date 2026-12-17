@@ -19,6 +19,9 @@ ALLOWED_TYPES = {
     "text/plain": "txt",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
     "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp",
 }
 
 
@@ -37,7 +40,8 @@ async def create_material(db: AsyncSession, user_id: UUID, title: str, file: Upl
     if file_type is None:
         raise HTTPException(status_code=400, detail="Unsupported file type")
     filename = PurePath((file.filename or "").replace("\\", "/")).name
-    if not filename or len(filename) > 255 or not filename.lower().endswith(f".{file_type}"):
+    suffixes = (".jpg", ".jpeg") if file_type == "jpg" else (f".{file_type}",)
+    if not filename or len(filename) > 255 or not filename.lower().endswith(suffixes):
         raise HTTPException(status_code=400, detail="Filename does not match file type")
     data = await file.read(settings.max_upload_bytes + 1)
     if not data or len(data) > settings.max_upload_bytes:
@@ -51,6 +55,12 @@ async def create_material(db: AsyncSession, user_id: UUID, title: str, file: Upl
             data.decode("utf-8")
         except UnicodeDecodeError:
             raise HTTPException(status_code=400, detail="Text file must be UTF-8") from None
+    if file_type == "png" and not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise HTTPException(status_code=400, detail="Invalid PNG file")
+    if file_type == "jpg" and not (data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9")):
+        raise HTTPException(status_code=400, detail="Invalid JPEG file")
+    if file_type == "webp" and not (data.startswith(b"RIFF") and data[8:12] == b"WEBP"):
+        raise HTTPException(status_code=400, detail="Invalid WebP file")
     key = f"{user_id}/{uuid4()}.{file_type}"
     try:
         await storage.upload(key, data, content_type)

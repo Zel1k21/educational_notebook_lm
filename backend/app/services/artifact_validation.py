@@ -72,6 +72,18 @@ SCHEMAS: dict[str, dict] = {
                         "title": {"type": "string", "minLength": 1},
                         "duration_minutes": {"type": "integer", "minimum": 1},
                         "activity": {"type": "string", "minLength": 1},
+                        "start_minute": {"type": "integer", "minimum": 0},
+                        "end_minute": {"type": "integer", "minimum": 1},
+                    },
+                },
+            },
+            "recommended_materials": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {
+                    "type": "object", "required": ["type", "reason"], "additionalProperties": False,
+                    "properties": {
+                        "type": {"enum": ["quiz", "presentation", "infographic", "flashcards", "crossword", "fill_in_the_blank"]},
+                        "reason": {"type": "string", "minLength": 15},
                     },
                 },
             },
@@ -127,3 +139,13 @@ def validate_content(artifact_type: str, content: dict) -> None:
             matches = re.findall(r"\[\[([^\[\]]+)\]\]", task["text"])
             if not 1 <= len(matches) <= 8 or any(not re.fullmatch(r"[^\W_]+(?:[-’'][^\W_]+)*", answer, re.UNICODE) for answer in matches):
                 raise HTTPException(status_code=422, detail=f"Invalid artifact content at tasks.{index}.text")
+    if artifact_type == "lesson_plan" and "recommended_materials" in content:
+        kinds = [item["type"] for item in content["recommended_materials"]]
+        if len(set(kinds)) != 2:
+            raise HTTPException(status_code=422, detail="Invalid artifact content: recommended material types must be different")
+    if artifact_type == "lesson_plan" and any("start_minute" in stage or "end_minute" in stage for stage in content["stages"]):
+        cursor = 0
+        for index, stage in enumerate(content["stages"]):
+            if stage.get("start_minute") != cursor or stage.get("end_minute") != cursor + stage["duration_minutes"]:
+                raise HTTPException(status_code=422, detail=f"Invalid artifact content at stages.{index}: timeline must be continuous")
+            cursor = stage["end_minute"]

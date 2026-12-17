@@ -17,7 +17,7 @@ def test_published_page_can_be_opened_in_another_browser() -> None:
         owner = account(client)
         stranger = account(client)
         project = client.get("/api/projects", headers=owner).json()["items"][0]
-        topic = client.get(f"/api/projects/{project['id']}/topics", headers=owner).json()["items"][0]
+        topic = client.post(f"/api/projects/{project['id']}/topics", headers=owner, json={"name": "Тема"}).json()
         payload = {"project_id": project["id"], "topic_folder_id": topic["id"], "document_key": "lesson-1", "html": "<!doctype html><title>Lesson</title><p>Hello</p>", "is_private": False}
         created = client.post("/api/publications", headers=owner, json=payload)
         assert created.status_code == 200, created.text

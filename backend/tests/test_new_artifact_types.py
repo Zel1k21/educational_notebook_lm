@@ -19,13 +19,15 @@ EXAMPLES = {
 
 
 @pytest.mark.parametrize("artifact_type", ["notes", "flashcards", "crossword"])
-def test_new_type_create_edit_restore_and_generate(artifact_type: str) -> None:
+def test_new_type_create_edit_restore_and_generate(artifact_type: str, monkeypatch) -> None:
+    monkeypatch.setattr("app.api.generations.run_generation.apply_async", lambda **kwargs: None)
     with TestClient(app) as client:
         email = f"newtype-{uuid4()}@example.com"
         assert client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}).status_code == 201
         login = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"})
         headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
         project_id = client.get("/api/projects", headers=headers).json()["items"][0]["id"]
+        assert client.post(f"/api/projects/{project_id}/topics", headers=headers, json={"name": "Тема"}).status_code == 201
         content = EXAMPLES[artifact_type]
         created = client.post("/api/artifacts", headers=headers, json={"title": "Материал", "type": artifact_type, "project_id": project_id, "content": content})
         assert created.status_code == 201, created.text

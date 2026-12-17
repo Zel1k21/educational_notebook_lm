@@ -38,7 +38,7 @@ def test_ai_edit_proposal_can_be_applied(monkeypatch) -> None:
         token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
         headers = {"Authorization": f"Bearer {token}"}
         project = client.get("/api/projects", headers=headers).json()["items"][0]
-        topic = client.get(f"/api/projects/{project['id']}/topics", headers=headers).json()["items"][0]
+        topic = client.post(f"/api/projects/{project['id']}/topics", headers=headers, json={"name": "Тема"}).json()
         artifact = client.post("/api/artifacts", headers=headers, json={"title": "Тест", "type": "quiz", "content": {"questions": [{"question": "2 + 2?", "options": ["3", "4"], "correct_index": 1}]}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
         response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Замени вопрос"})
         assert response.status_code == 200, response.text
@@ -60,6 +60,14 @@ def test_regeneration_rejects_near_identical_question() -> None:
     different = {"questions": [{"question": "Объясни, почему сумма двух чётных чисел чётная", "options": ["Сумма кратна двум", "Сумма нечётная"], "correct_index": 0}]}
     assert not _substantial_change("quiz", before, near, "regenerate")
     assert _substantial_change("quiz", before, different, "regenerate")
+
+
+def test_single_flashcard_edit_changes_only_selected_card() -> None:
+    before = {"cards": [{"front": "Первый вопрос", "back": "Первый ответ"}, {"front": "Второй вопрос", "back": "Второй ответ"}]}
+    after = {"cards": [{"front": "Первый вопрос", "back": "Первый ответ"}, {"front": "Почему площадь прямоугольника равна произведению сторон?", "back": "Его можно разбить на ряды единичных квадратов."}]}
+    assert _substantial_change("flashcards", before, after, "single_flashcard", 1)
+    after["cards"][0]["back"] = "Изменённый первый ответ"
+    assert not _substantial_change("flashcards", before, after, "single_flashcard", 1)
 
 
 def test_fill_in_the_blank_edit_retries_invalid_gap(monkeypatch) -> None:
@@ -88,7 +96,7 @@ def test_fill_in_the_blank_edit_retries_invalid_gap(monkeypatch) -> None:
         token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
         headers = {"Authorization": f"Bearer {token}"}
         project = client.get("/api/projects", headers=headers).json()["items"][0]
-        topic = client.get(f"/api/projects/{project['id']}/topics", headers=headers).json()["items"][0]
+        topic = client.post(f"/api/projects/{project['id']}/topics", headers=headers, json={"name": "Тема"}).json()
         artifact = client.post("/api/artifacts", headers=headers, json={"title": "Пропуски", "type": "fill_in_the_blank", "content": {"tasks": [{"text": "Сложение [[объединяет]] несколько количеств в одно.", "bank": False}]}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
         response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Перегенерируй задания", "mode": "regenerate"})
         assert response.status_code == 200, response.text

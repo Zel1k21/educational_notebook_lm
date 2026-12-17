@@ -34,7 +34,9 @@ async def require_topic(db: AsyncSession, topic_id: UUID, project_id: UUID, user
 async def resolve_topic_id(db: AsyncSession, user_id: UUID, project_id: UUID, topic_id: UUID | None) -> UUID:
     if topic_id is not None:
         return (await require_topic(db, topic_id, project_id, user_id)).id
-    folder = await db.scalar(select(TopicFolder).where(TopicFolder.project_id == project_id, TopicFolder.user_id == user_id, TopicFolder.is_default.is_(True)))
-    if folder is None:
-        raise HTTPException(status_code=500, detail="Default topic folder is missing")
-    return folder.id
+    folders = list(await db.scalars(select(TopicFolder).where(TopicFolder.project_id == project_id, TopicFolder.user_id == user_id).limit(2)))
+    if not folders:
+        raise HTTPException(status_code=422, detail="Сначала создайте тему")
+    if len(folders) > 1:
+        raise HTTPException(status_code=422, detail="Укажите тему")
+    return folders[0].id

@@ -24,12 +24,14 @@ router = APIRouter()
 logger = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "edit_artifact.json"
 MIME_BY_EXT = {f".{kind}": mime for mime, kind in ALLOWED_TYPES.items()}
+MIME_BY_EXT[".jpeg"] = "image/jpeg"
 CHAT_URL = "https://foundation-models.api.cloud.ru/v1/chat/completions"
 
 
 class ArtifactEditRequest(ChatRequest):
     source_material_ids: list[UUID] = Field(default_factory=list, max_length=4)
-    mode: Literal["edit", "regenerate", "harder"] = "edit"
+    mode: Literal["edit", "regenerate", "harder", "single_flashcard"] = "edit"
+    target_index: int | None = Field(default=None, ge=0)
 
 
 class ArtifactEditResponse(BaseModel):
@@ -53,7 +55,15 @@ def _main_texts(artifact_type: str, content: dict) -> list[str]:
     return [str(item[field]).strip().lower() for item in content[collection]]
 
 
-def _substantial_change(artifact_type: str, before: dict, after: dict, mode: str) -> bool:
+def _substantial_change(artifact_type: str, before: dict, after: dict, mode: str, target_index: int | None = None) -> bool:
+    if mode == "single_flashcard":
+        old_cards, new_cards = before["cards"], after["cards"]
+        if target_index is None or len(old_cards) != len(new_cards) or target_index >= len(old_cards):
+            return False
+        if any(old != new for i, (old, new) in enumerate(zip(old_cards, new_cards)) if i != target_index):
+            return False
+        old, new = old_cards[target_index], new_cards[target_index]
+        return old != new and SequenceMatcher(None, old["front"] + old["back"], new["front"] + new["back"]).ratio() < 0.82
     old = _main_texts(artifact_type, before)
     new = _main_texts(artifact_type, after)
     if not new or old == new:
@@ -73,6 +83,8 @@ async def edit_artifact_in_chat(
     artifact = await require_artifact(db, artifact_id, user.id)
     if artifact.project_id != project_id:
         raise HTTPException(404, "Артефакт не найден в этом проекте.")
+    if data.mode == "single_flashcard" and (artifact.type != "flashcards" or data.target_index is None or data.target_index >= len(artifact.content["cards"])):
+        raise HTTPException(422, "Выберите существующую карточку для замены.")
 
     key = os.getenv("CLOUDRU_API_KEY")
     if not key:
@@ -100,6 +112,9 @@ async def edit_artifact_in_chat(
                 "type": "text",
                 "text": json.dumps({"документ": filename, "текст": text}, ensure_ascii=False),
             })
+        elif extension in {".png", ".jpg", ".jpeg", ".webp"}:
+            encoded = base64.b64encode(raw).decode("ascii")
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{encoded}"}})
         else:
             encoded = base64.b64encode(raw).decode("ascii")
             parts.append({
@@ -114,6 +129,7 @@ async def edit_artifact_in_chat(
         "edit": "",
         "regenerate": "Создай содержательно новую версию всего материала. Замени не менее половины основных вопросов, заданий или объяснений. Используй другие примеры и формулировки; сохранение прежнего текста недопустимо.",
         "harder": "Повышай сложность всего материала: добавь многошаговое рассуждение, сравнение или применение знаний в новой ситуации. Замени не менее половины основных заданий или объяснений более сложными. Простая перестановка слов недопустима.",
+        "single_flashcard": f"Замени только карточку с индексом {data.target_index} в массиве cards. Сохрани количество и порядок карточек; все остальные карточки оставь без изменений. У замены должны существенно измениться вопрос и ответ.",
     }[data.mode]
     gap_instruction = "\nДля заданий с пропусками каждый ответ внутри [[...]] должен быть одним словом или целым числом без пробелов и знаков препинания. В каждом задании от 1 до 8 таких ответов, текст задания не короче 20 символов." if artifact.type == "fill_in_the_blank" else ""
     messages = [{"role": "system", "content": template["system_prompt"] + "\n" + mode_instruction + gap_instruction + "\nНе возвращай поле editor_state. Схема поля content: " + schema}]
@@ -124,6 +140,7 @@ async def edit_artifact_in_chat(
         "title": artifact.title,
         "current_content": {key: value for key, value in artifact.content.items() if key != "editor_state"},
         "mode": data.mode,
+        "target_index": data.target_index,
         "source_text": data.source_text,
     }, ensure_ascii=False)
     parts.append({"type": "text", "text": instruction})
@@ -153,14 +170,19 @@ async def edit_artifact_in_chat(
                     result = json.loads(raw)
                     update = ArtifactUpdate(revision=artifact.revision, title=result["title"], content=result["content"])
                     validate_content(artifact.type, update.content)
-                    if not _substantial_change(artifact.type, artifact.content, update.content, data.mode):
+                    if not _substantial_change(artifact.type, artifact.content, update.content, data.mode, data.target_index):
                         raise ValueError("Основные части материала почти не изменились")
                 except (ValueError, HTTPException, KeyError, TypeError, AttributeError) as exc:
                     if attempt == 2:
                         raise
                     detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
                     messages.append({"role": "assistant", "content": raw})
-                    messages.append({"role": "user", "content": f"Исправь предыдущий ответ: {detail}. Верни полный JSON по схеме. Для пропусков используй только отдельные слова или целые числа внутри [[...]], без пробелов и знаков."})
+                    correction = (
+                        f"Измени существенно только карточку номер {data.target_index + 1}; остальные карточки скопируй без изменений."
+                        if data.mode == "single_flashcard" else
+                        "Для пропусков используй только отдельные слова или целые числа внутри [[...]], без пробелов и знаков."
+                    )
+                    messages.append({"role": "user", "content": f"Исправь предыдущий ответ: {detail}. {correction} Верни полный JSON по схеме."})
                     continue
                 break
             else:

@@ -94,6 +94,10 @@ async def _material_parts(
                     ensure_ascii=False,
                 ),
             })
+        elif material.file_type in {"png", "jpg", "webp"}:
+            mime = MIME_BY_TYPE[material.file_type]
+            encoded = base64.b64encode(data).decode("ascii")
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{encoded}"}})
         else:
             mime = MIME_BY_TYPE[material.file_type]
             encoded = base64.b64encode(data).decode("ascii")

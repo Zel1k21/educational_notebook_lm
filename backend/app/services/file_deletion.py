@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.generation_job import GenerationJob, GenerationJobSource
 from app.models.pending_file_deletion import PendingFileDeletion
+from app.services.storage import PUBLICATION_BUCKET, SOURCE_BUCKET
 
 
 async def detach_deletion_sources(
@@ -30,5 +31,6 @@ async def detach_deletion_sources(
         )
 
 
-def queue_file_deletion(db: AsyncSession, file_path: str) -> None:
-    db.add(PendingFileDeletion(file_path=file_path))
+def queue_file_deletion(db: AsyncSession, file_path: str, bucket: str = SOURCE_BUCKET) -> None:
+    queued_path = f"{PUBLICATION_BUCKET}:{file_path}" if bucket == PUBLICATION_BUCKET else file_path
+    db.add(PendingFileDeletion(file_path=queued_path))
