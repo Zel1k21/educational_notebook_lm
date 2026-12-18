@@ -1,4 +1,5 @@
 import base64
+import asyncio
 import json
 import logging
 import os
@@ -124,12 +125,16 @@ async def edit_artifact_in_chat(
 
     template = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
     schema_dict = {**SCHEMAS[artifact.type], "properties": {key: value for key, value in SCHEMAS[artifact.type]["properties"].items() if key != "editor_state"}}
-    schema = json.dumps(schema_dict, ensure_ascii=False)
+    single_card = data.mode == "single_flashcard"
+    schema = json.dumps(
+        {"front": "Новый вопрос", "back": "Новый ответ"} if single_card else schema_dict,
+        ensure_ascii=False,
+    )
     mode_instruction = {
         "edit": "",
         "regenerate": "Создай содержательно новую версию всего материала. Замени не менее половины основных вопросов, заданий или объяснений. Используй другие примеры и формулировки; сохранение прежнего текста недопустимо.",
         "harder": "Повышай сложность всего материала: добавь многошаговое рассуждение, сравнение или применение знаний в новой ситуации. Замени не менее половины основных заданий или объяснений более сложными. Простая перестановка слов недопустима.",
-        "single_flashcard": f"Замени только карточку с индексом {data.target_index} в массиве cards. Сохрани количество и порядок карточек; все остальные карточки оставь без изменений. У замены должны существенно измениться вопрос и ответ.",
+        "single_flashcard": "Создай одну новую карточку по теме и источникам. Верни только JSON с непустыми строками front и back. Вопрос и ответ должны существенно отличаться от исходной карточки.",
     }[data.mode]
     gap_instruction = "\nДля заданий с пропусками каждый ответ внутри [[...]] должен быть одним словом или целым числом без пробелов и знаков препинания. В каждом задании от 1 до 8 таких ответов, текст задания не короче 20 символов." if artifact.type == "fill_in_the_blank" else ""
     messages = [{"role": "system", "content": template["system_prompt"] + "\n" + mode_instruction + gap_instruction + "\nНе возвращай поле editor_state. Схема поля content: " + schema}]
@@ -138,7 +143,10 @@ async def edit_artifact_in_chat(
         "instruction": data.message,
         "type": artifact.type,
         "title": artifact.title,
-        "current_content": {key: value for key, value in artifact.content.items() if key != "editor_state"},
+        "current_content": (
+            {"card": artifact.content["cards"][data.target_index], "other_questions": [card["front"] for i, card in enumerate(artifact.content["cards"]) if i != data.target_index]}
+            if single_card else {key: value for key, value in artifact.content.items() if key != "editor_state"}
+        ),
         "mode": data.mode,
         "target_index": data.target_index,
         "source_text": data.source_text,
@@ -149,15 +157,21 @@ async def edit_artifact_in_chat(
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             for attempt in range(3):
-                response = await client.post(
-                    CHAT_URL,
-                    headers={"Authorization": f"Bearer {key}"},
-                    json={
-                        "model": os.getenv("CLOUDRU_MODEL", "openai/gpt-6-luna"),
-                        "messages": messages,
-                        "max_completion_tokens": 8000,
-                    },
-                )
+                try:
+                    response = await client.post(
+                        CHAT_URL,
+                        headers={"Authorization": f"Bearer {key}"},
+                        json={
+                            "model": os.getenv("CLOUDRU_MODEL", "openai/gpt-6-luna"),
+                            "messages": messages,
+                            "max_completion_tokens": 8000,
+                        },
+                    )
+                except httpx.ConnectError:
+                    if attempt == 2:
+                        raise
+                    await asyncio.sleep(attempt + 1)
+                    continue
                 response.raise_for_status()
                 choice = response.json()["choices"][0]
                 if choice.get("finish_reason") == "length":
@@ -168,7 +182,15 @@ async def edit_artifact_in_chat(
                     raw = "\n".join(lines[1:-1])
                 try:
                     result = json.loads(raw)
-                    update = ArtifactUpdate(revision=artifact.revision, title=result["title"], content=result["content"])
+                    if single_card:
+                        if set(result) != {"front", "back"} or not all(isinstance(result[key], str) and result[key].strip() for key in ("front", "back")):
+                            raise ValueError("Ожидалась одна карточка с полями front и back")
+                        content = {key: value for key, value in artifact.content.items() if key != "editor_state"}
+                        content["cards"] = [card.copy() for card in content["cards"]]
+                        content["cards"][data.target_index] = {key: result[key].strip() for key in ("front", "back")}
+                        update = ArtifactUpdate(revision=artifact.revision, title=artifact.title, content=content)
+                    else:
+                        update = ArtifactUpdate(revision=artifact.revision, title=result["title"], content=result["content"])
                     validate_content(artifact.type, update.content)
                     if not _substantial_change(artifact.type, artifact.content, update.content, data.mode, data.target_index):
                         raise ValueError("Основные части материала почти не изменились")
@@ -178,7 +200,7 @@ async def edit_artifact_in_chat(
                     detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
                     messages.append({"role": "assistant", "content": raw})
                     correction = (
-                        f"Измени существенно только карточку номер {data.target_index + 1}; остальные карточки скопируй без изменений."
+                        "Верни только новый JSON-объект с полями front и back. Придумай другой вопрос с другим ответом."
                         if data.mode == "single_flashcard" else
                         "Для пропусков используй только отдельные слова или целые числа внутри [[...]], без пробелов и знаков."
                     )
@@ -189,6 +211,9 @@ async def edit_artifact_in_chat(
                 raise ValueError("Model returned unchanged content")
     except httpx.TimeoutException:
         raise HTTPException(504, "Модель не ответила вовремя.") from None
+    except httpx.ConnectError:
+        logger.warning("Artifact edit failed: AI service connection unavailable")
+        raise HTTPException(503, "Нет соединения с ИИ-сервисом. Попробуйте ещё раз через минуту.") from None
     except (httpx.HTTPError, HTTPException, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
         detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
         logger.warning("Artifact edit failed: type=%s mode=%s reason=%s detail=%s", artifact.type, data.mode, type(exc).__name__, detail[:300])

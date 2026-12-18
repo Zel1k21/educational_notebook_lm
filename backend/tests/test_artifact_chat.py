@@ -1,6 +1,7 @@
 import json
 from uuid import uuid4
 
+import httpx
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -68,6 +69,78 @@ def test_single_flashcard_edit_changes_only_selected_card() -> None:
     assert _substantial_change("flashcards", before, after, "single_flashcard", 1)
     after["cards"][0]["back"] = "Изменённый первый ответ"
     assert not _substantial_change("flashcards", before, after, "single_flashcard", 1)
+
+
+def test_single_flashcard_proposal_preserves_other_cards(monkeypatch) -> None:
+    monkeypatch.setenv("CLOUDRU_API_KEY", "test-key")
+
+    class SingleCardClient(FakeClient):
+        async def post(self, *args, **kwargs):
+            class Response(FakeResponse):
+                def json(self):
+                    return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({
+                        "front": "Почему площадь прямоугольника равна произведению сторон?",
+                        "back": "Его можно разбить на ряды единичных квадратов.",
+                    })}}]}
+
+            return Response()
+
+    monkeypatch.setattr("app.api.artifact_chat.httpx.AsyncClient", SingleCardClient)
+    with TestClient(app) as client:
+        email = f"card-edit-{uuid4()}@example.com"
+        assert client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}).status_code == 201
+        token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        project = client.get("/api/projects", headers=headers).json()["items"][0]
+        topic = client.post(f"/api/projects/{project['id']}/topics", headers=headers, json={"name": "Тема"}).json()
+        cards = [{"front": "Первый вопрос", "back": "Первый ответ"}, {"front": "Второй вопрос", "back": "Второй ответ"}]
+        artifact = client.post("/api/artifacts", headers=headers, json={"title": "Карточки", "type": "flashcards", "content": {"cards": cards}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
+        response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Замени вторую карточку", "mode": "single_flashcard", "target_index": 1})
+        assert response.status_code == 200, response.text
+        update = response.json()["artifact_update"]
+        assert update["title"] == artifact["title"]
+        assert update["content"]["cards"][0] == cards[0]
+        assert update["content"]["cards"][1]["front"] != cards[1]["front"]
+        saved = client.put(f"/api/artifacts/{artifact['id']}", headers=headers, json=update)
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["content"]["cards"] == update["content"]["cards"]
+
+
+def test_single_flashcard_retries_temporary_ai_connection_error(monkeypatch) -> None:
+    monkeypatch.setenv("CLOUDRU_API_KEY", "test-key")
+    attempts = []
+
+    class RetryClient(FakeClient):
+        async def post(self, *args, **kwargs):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise httpx.ConnectError("temporary DNS failure")
+
+            class Response(FakeResponse):
+                def json(self):
+                    return {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps({
+                        "front": "Почему площадь прямоугольника равна произведению сторон?",
+                        "back": "Его можно разбить на ряды единичных квадратов.",
+                    })}}]}
+
+            return Response()
+
+    async def no_wait(_seconds):
+        pass
+
+    monkeypatch.setattr("app.api.artifact_chat.httpx.AsyncClient", RetryClient)
+    monkeypatch.setattr("app.api.artifact_chat.asyncio.sleep", no_wait)
+    with TestClient(app) as client:
+        email = f"card-retry-{uuid4()}@example.com"
+        assert client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}).status_code == 201
+        token = client.post("/api/auth/login", json={"email": email, "password": "correct-horse-battery"}).json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        project = client.get("/api/projects", headers=headers).json()["items"][0]
+        topic = client.post(f"/api/projects/{project['id']}/topics", headers=headers, json={"name": "Тема"}).json()
+        artifact = client.post("/api/artifacts", headers=headers, json={"title": "Карточки", "type": "flashcards", "content": {"cards": [{"front": "Второй вопрос", "back": "Второй ответ"}]}, "project_id": project["id"], "topic_folder_id": topic["id"]}).json()
+        response = client.post(f"/api/projects/{project['id']}/artifacts/{artifact['id']}/edit", headers=headers, json={"message": "Замени карточку", "mode": "single_flashcard", "target_index": 0})
+        assert response.status_code == 200, response.text
+        assert len(attempts) == 2
 
 
 def test_fill_in_the_blank_edit_retries_invalid_gap(monkeypatch) -> None:
