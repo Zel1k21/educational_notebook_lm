@@ -1,5 +1,9 @@
 from fastapi import HTTPException
 from jsonschema import Draft202012Validator
+import json
+from pathlib import Path
+
+_PRESENTATION_SCHEMA = json.loads((Path(__file__).resolve().parents[1] / "data" / "rokfor-schema.json").read_text(encoding="utf-8"))
 
 # Temporary v1 contract; see ARTIFACT_SCHEMAS.md.
 SCHEMAS: dict[str, dict] = {
@@ -104,6 +108,15 @@ SCHEMAS: dict[str, dict] = {
 for _kind in ("quiz", "presentation", "infographic", "notes", "flashcards", "crossword", "lesson_plan", "fill_in_the_blank"):
     SCHEMAS[_kind]["properties"]["editor_state"] = {"type": "object"}
 
+_LEGACY_PRESENTATION_SCHEMA = SCHEMAS["presentation"]
+SCHEMAS["presentation"] = {
+    "anyOf": [
+        _LEGACY_PRESENTATION_SCHEMA,
+        {**_PRESENTATION_SCHEMA, "properties": {**_PRESENTATION_SCHEMA["properties"], "editor_state": {"type": "object"}}},
+    ]
+}
+SCHEMAS["presentation"]["anyOf"][1]["additionalProperties"] = False
+
 
 def validate_content(artifact_type: str, content: dict) -> None:
     validator = Draft202012Validator(SCHEMAS[artifact_type])
@@ -116,6 +129,26 @@ def validate_content(artifact_type: str, content: dict) -> None:
         for index, question in enumerate(content["questions"]):
             if question["correct_index"] >= len(question["options"]):
                 raise HTTPException(status_code=422, detail=f"Invalid artifact content at questions.{index}.correct_index")
+    if artifact_type == "presentation" and "schema_version" in content:
+        slides = content["slides"]
+        ids = [slide["id"] for slide in slides]
+        if len(set(ids)) != len(ids):
+            raise HTTPException(status_code=422, detail="Invalid presentation: duplicate slide IDs")
+        for index, slide in enumerate(slides):
+            kind = slide["template_id"]
+            if kind == "quiz_question":
+                if index + 1 >= len(slides) or slides[index + 1]["template_id"] != "quiz_answer" or slides[index + 1]["reveal_of"] != slide["id"]:
+                    raise HTTPException(status_code=422, detail="Invalid presentation: quiz answer must follow its question")
+                options = [slide["fields"][f"option_{n}_text"].strip().casefold() for n in range(1, 5)]
+                if len(set(options)) != 4:
+                    raise HTTPException(status_code=422, detail="Invalid presentation: quiz options must differ")
+            if kind == "quiz_answer" and (index == 0 or slides[index - 1]["template_id"] != "quiz_question" or slide["reveal_of"] != slides[index - 1]["id"]):
+                raise HTTPException(status_code=422, detail="Invalid presentation: answer has no preceding question")
+            if kind == "donut_chart" and abs(sum(slide["fields"][f"part_{n}_value"] for n in range(1, 5)) - 100) > 0.01:
+                raise HTTPException(status_code=422, detail="Invalid presentation: donut proportions must total 100")
+            for field, phrase in slide.get("highlights", {}).items():
+                if phrase not in slide["fields"].get(field, ""):
+                    raise HTTPException(status_code=422, detail=f"Invalid presentation: highlight {field} is absent from the field")
     if artifact_type == "crossword":
         grid = content["grid"]
         width = len(grid[0])

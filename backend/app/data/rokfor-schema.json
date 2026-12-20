@@ -1,0 +1,4248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rokfor:deck:1.0.0",
+  "title": "Рокфор — структурированная презентация",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slides"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "cover"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 55,
+                    "description": "Название темы/урока, 2–8 слов."
+                  },
+                  "subtitle": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 115,
+                    "description": "Класс, контекст или краткая основная идея."
+                  }
+                },
+                "required": [
+                  "title",
+                  "subtitle"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "subtitle"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "subtitle": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "agenda"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "section_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "description": "Название реально существующего раздела."
+                  },
+                  "section_1_description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Краткое содержание раздела."
+                  },
+                  "section_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "description": "Название реально существующего раздела."
+                  },
+                  "section_2_description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Краткое содержание раздела."
+                  },
+                  "section_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "description": "Название реально существующего раздела."
+                  },
+                  "section_3_description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Краткое содержание раздела."
+                  },
+                  "section_4_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "description": "Название реально существующего раздела."
+                  },
+                  "section_4_description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Краткое содержание раздела."
+                  }
+                },
+                "required": [
+                  "title",
+                  "section_1_title",
+                  "section_1_description",
+                  "section_2_title",
+                  "section_2_description",
+                  "section_3_title",
+                  "section_3_description",
+                  "section_4_title",
+                  "section_4_description"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "section_1_title",
+                          "section_1_description",
+                          "section_2_title",
+                          "section_2_description",
+                          "section_3_title",
+                          "section_3_description",
+                          "section_4_title",
+                          "section_4_description"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "learning_goals"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "intro": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 85,
+                    "description": "Один общий результат или контекст."
+                  },
+                  "goal_1_action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 56,
+                    "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п."
+                  },
+                  "goal_2_action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 56,
+                    "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п."
+                  },
+                  "goal_3_action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 56,
+                    "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п."
+                  }
+                },
+                "required": [
+                  "title",
+                  "intro",
+                  "goal_1_action",
+                  "goal_2_action",
+                  "goal_3_action"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "intro",
+                          "goal_1_action",
+                          "goal_2_action",
+                          "goal_3_action"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_blue"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_yellow"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_green"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_peach"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_lavender"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "divider_rose"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Название нового раздела, 1–4 слова; не содержание раздела."
+                  }
+                },
+                "required": [
+                  "section_title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "section_title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "section_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 38,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "text_points"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "intro": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Связное объяснение основной мысли, 1–2 предложения."
+                  },
+                  "point_1_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 85,
+                    "description": "Один содержательный тезис, без маркера списка."
+                  },
+                  "point_2_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 85,
+                    "description": "Один содержательный тезис, без маркера списка."
+                  },
+                  "point_3_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 85,
+                    "description": "Один содержательный тезис, без маркера списка."
+                  }
+                },
+                "required": [
+                  "title",
+                  "intro",
+                  "point_1_text",
+                  "point_2_text",
+                  "point_3_text"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "intro",
+                          "point_1_text",
+                          "point_2_text",
+                          "point_3_text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "definition"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Название определяемого понятия."
+                  },
+                  "definition": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140,
+                    "description": "Определение простым, но точным языком."
+                  },
+                  "example": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Конкретный короткий пример."
+                  },
+                  "caveat": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Существенное уточнение или граница применимости."
+                  }
+                },
+                "required": [
+                  "title",
+                  "definition",
+                  "example",
+                  "caveat"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "definition",
+                          "example",
+                          "caveat"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "text_image"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "heading": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "Подзаголовок объяснения."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Связь изображения с основной мыслью."
+                  },
+                  "image": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "heading",
+                  "body",
+                  "image"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "heading",
+                          "body",
+                          "image"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "image_text"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "heading": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "На что обратить внимание."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 135,
+                    "description": "Объяснение видимых деталей, без неподтверждённых предположений."
+                  },
+                  "image": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "heading",
+                  "body",
+                  "image"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "heading",
+                          "body",
+                          "image"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "image_full"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "caption": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Содержательная подпись: что показано; не инструкция для генерации."
+                  },
+                  "image": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "caption",
+                  "image"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "caption",
+                          "image"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "image_gallery"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "image_1_caption": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48,
+                    "description": "Подпись, идентифицирующая именно этот объект."
+                  },
+                  "image_2_caption": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48,
+                    "description": "Подпись, идентифицирующая именно этот объект."
+                  },
+                  "image_3_caption": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48,
+                    "description": "Подпись, идентифицирующая именно этот объект."
+                  },
+                  "image_1": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  },
+                  "image_2": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  },
+                  "image_3": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "asset_id",
+                      "alt"
+                    ],
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "image_1_caption",
+                  "image_2_caption",
+                  "image_3_caption",
+                  "image_1",
+                  "image_2",
+                  "image_3"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "image_1_caption",
+                          "image_2_caption",
+                          "image_3_caption",
+                          "image_1",
+                          "image_2",
+                          "image_3"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "quote"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 135,
+                    "description": "Дословная цитата в кавычках, без имени внутри."
+                  },
+                  "author": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 55,
+                    "description": "Автор или достоверное название источника."
+                  }
+                },
+                "required": [
+                  "quote",
+                  "author"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "quote",
+                          "author"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "three_concepts"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "concept_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 25,
+                    "description": "Краткое название понятия."
+                  },
+                  "concept_1_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 78,
+                    "description": "Определение или отличительный признак."
+                  },
+                  "concept_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 25,
+                    "description": "Краткое название понятия."
+                  },
+                  "concept_2_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 78,
+                    "description": "Определение или отличительный признак."
+                  },
+                  "concept_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 25,
+                    "description": "Краткое название понятия."
+                  },
+                  "concept_3_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 78,
+                    "description": "Определение или отличительный признак."
+                  }
+                },
+                "required": [
+                  "title",
+                  "concept_1_title",
+                  "concept_1_body",
+                  "concept_2_title",
+                  "concept_2_body",
+                  "concept_3_title",
+                  "concept_3_body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "concept_1_title",
+                          "concept_1_body",
+                          "concept_2_title",
+                          "concept_2_body",
+                          "concept_3_title",
+                          "concept_3_body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "comparison"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "side_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "Название объекта сравнения."
+                  },
+                  "side_1_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Сопоставимые признаки, преимущества или ограничения."
+                  },
+                  "side_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "Название объекта сравнения."
+                  },
+                  "side_2_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Сопоставимые признаки, преимущества или ограничения."
+                  }
+                },
+                "required": [
+                  "title",
+                  "side_1_title",
+                  "side_1_body",
+                  "side_2_title",
+                  "side_2_body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "side_1_title",
+                          "side_1_body",
+                          "side_2_title",
+                          "side_2_body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "big_number"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "description": "Короткое отображаемое значение с единицей, например 42% или 1,5×."
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 45,
+                    "description": "Что измеряется, популяция/период если важны."
+                  },
+                  "interpretation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Интерпретация без преувеличения, с контекстом числа."
+                  }
+                },
+                "required": [
+                  "title",
+                  "value",
+                  "label",
+                  "interpretation"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "value",
+                          "label",
+                          "interpretation"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "four_metrics"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "intro": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Что объединяет эти показатели."
+                  },
+                  "metric_1_value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "description": "Короткое отображаемое число и единица."
+                  },
+                  "metric_1_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Что измеряет число, при необходимости год/группа."
+                  },
+                  "metric_2_value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "description": "Короткое отображаемое число и единица."
+                  },
+                  "metric_2_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Что измеряет число, при необходимости год/группа."
+                  },
+                  "metric_3_value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "description": "Короткое отображаемое число и единица."
+                  },
+                  "metric_3_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Что измеряет число, при необходимости год/группа."
+                  },
+                  "metric_4_value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 7,
+                    "description": "Короткое отображаемое число и единица."
+                  },
+                  "metric_4_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Что измеряет число, при необходимости год/группа."
+                  }
+                },
+                "required": [
+                  "title",
+                  "intro",
+                  "metric_1_value",
+                  "metric_1_label",
+                  "metric_2_value",
+                  "metric_2_label",
+                  "metric_3_value",
+                  "metric_3_label",
+                  "metric_4_value",
+                  "metric_4_label"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "intro",
+                          "metric_1_value",
+                          "metric_1_label",
+                          "metric_2_value",
+                          "metric_2_label",
+                          "metric_3_value",
+                          "metric_3_label",
+                          "metric_4_value",
+                          "metric_4_label"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "bar_chart"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "bar_1_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 19,
+                    "description": "Категория, короткая подпись."
+                  },
+                  "bar_1_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число процентов 0–100, без знака %."
+                  },
+                  "bar_2_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 19,
+                    "description": "Категория, короткая подпись."
+                  },
+                  "bar_2_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число процентов 0–100, без знака %."
+                  },
+                  "bar_3_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 19,
+                    "description": "Категория, короткая подпись."
+                  },
+                  "bar_3_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число процентов 0–100, без знака %."
+                  },
+                  "bar_4_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 19,
+                    "description": "Категория, короткая подпись."
+                  },
+                  "bar_4_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число процентов 0–100, без знака %."
+                  },
+                  "insight": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 110,
+                    "description": "Вывод из сравнения, без неподтверждённой причинности."
+                  }
+                },
+                "required": [
+                  "title",
+                  "bar_1_label",
+                  "bar_1_value",
+                  "bar_2_label",
+                  "bar_2_value",
+                  "bar_3_label",
+                  "bar_3_value",
+                  "bar_4_label",
+                  "bar_4_value",
+                  "insight"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "bar_1_label",
+                          "bar_1_value",
+                          "bar_2_label",
+                          "bar_2_value",
+                          "bar_3_label",
+                          "bar_3_value",
+                          "bar_4_label",
+                          "bar_4_value",
+                          "insight"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "line_chart"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "point_1_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число на шкале 0–100."
+                  },
+                  "point_1_period": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 15,
+                    "description": "Период или дата, по возрастанию времени."
+                  },
+                  "point_2_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число на шкале 0–100."
+                  },
+                  "point_2_period": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 15,
+                    "description": "Период или дата, по возрастанию времени."
+                  },
+                  "point_3_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число на шкале 0–100."
+                  },
+                  "point_3_period": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 15,
+                    "description": "Период или дата, по возрастанию времени."
+                  },
+                  "point_4_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число на шкале 0–100."
+                  },
+                  "point_4_period": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 15,
+                    "description": "Период или дата, по возрастанию времени."
+                  },
+                  "point_5_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Число на шкале 0–100."
+                  },
+                  "point_5_period": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 15,
+                    "description": "Период или дата, по возрастанию времени."
+                  },
+                  "insight": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 110,
+                    "description": "Наблюдаемый тренд и только подтверждённые причины."
+                  }
+                },
+                "required": [
+                  "title",
+                  "point_1_value",
+                  "point_1_period",
+                  "point_2_value",
+                  "point_2_period",
+                  "point_3_value",
+                  "point_3_period",
+                  "point_4_value",
+                  "point_4_period",
+                  "point_5_value",
+                  "point_5_period",
+                  "insight"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "point_1_value",
+                          "point_1_period",
+                          "point_2_value",
+                          "point_2_period",
+                          "point_3_value",
+                          "point_3_period",
+                          "point_4_value",
+                          "point_4_period",
+                          "point_5_value",
+                          "point_5_period",
+                          "insight"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "donut_chart"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "part_1_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название части целого."
+                  },
+                  "part_1_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Доля в процентах, число 0–100."
+                  },
+                  "part_2_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название части целого."
+                  },
+                  "part_2_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Доля в процентах, число 0–100."
+                  },
+                  "part_3_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название части целого."
+                  },
+                  "part_3_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Доля в процентах, число 0–100."
+                  },
+                  "part_4_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название части целого."
+                  },
+                  "part_4_value": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Доля в процентах, число 0–100."
+                  }
+                },
+                "required": [
+                  "title",
+                  "part_1_label",
+                  "part_1_value",
+                  "part_2_label",
+                  "part_2_value",
+                  "part_3_label",
+                  "part_3_value",
+                  "part_4_label",
+                  "part_4_value"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "part_1_label",
+                          "part_1_value",
+                          "part_2_label",
+                          "part_2_value",
+                          "part_3_label",
+                          "part_3_value",
+                          "part_4_label",
+                          "part_4_value"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "table"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "column_1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Заголовок столбца; первый — название критерия."
+                  },
+                  "column_2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Заголовок столбца; первый — название критерия."
+                  },
+                  "column_3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Заголовок столбца; первый — название критерия."
+                  },
+                  "column_4": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Заголовок столбца; первый — название критерия."
+                  },
+                  "row_1_col_1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Критерий строки"
+                  },
+                  "row_1_col_2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_1_col_3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_1_col_4": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_2_col_1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Критерий строки"
+                  },
+                  "row_2_col_2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_2_col_3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_2_col_4": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_3_col_1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Критерий строки"
+                  },
+                  "row_3_col_2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_3_col_3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_3_col_4": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_4_col_1": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Критерий строки"
+                  },
+                  "row_4_col_2": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_4_col_3": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  },
+                  "row_4_col_4": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "description": "Значение на пересечении критерия и столбца."
+                  }
+                },
+                "required": [
+                  "title",
+                  "column_1",
+                  "column_2",
+                  "column_3",
+                  "column_4",
+                  "row_1_col_1",
+                  "row_1_col_2",
+                  "row_1_col_3",
+                  "row_1_col_4",
+                  "row_2_col_1",
+                  "row_2_col_2",
+                  "row_2_col_3",
+                  "row_2_col_4",
+                  "row_3_col_1",
+                  "row_3_col_2",
+                  "row_3_col_3",
+                  "row_3_col_4",
+                  "row_4_col_1",
+                  "row_4_col_2",
+                  "row_4_col_3",
+                  "row_4_col_4"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "column_1",
+                          "column_2",
+                          "column_3",
+                          "column_4",
+                          "row_1_col_1",
+                          "row_1_col_2",
+                          "row_1_col_3",
+                          "row_1_col_4",
+                          "row_2_col_1",
+                          "row_2_col_2",
+                          "row_2_col_3",
+                          "row_2_col_4",
+                          "row_3_col_1",
+                          "row_3_col_2",
+                          "row_3_col_3",
+                          "row_3_col_4",
+                          "row_4_col_1",
+                          "row_4_col_2",
+                          "row_4_col_3",
+                          "row_4_col_4"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "matrix_2x2"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "y_high": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 34,
+                    "description": "Высокое значение вертикального критерия."
+                  },
+                  "x_low": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 18,
+                    "description": "Низкое значение горизонтального критерия."
+                  },
+                  "x_high": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 18,
+                    "description": "Высокое значение горизонтального критерия."
+                  },
+                  "y_low": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 34,
+                    "description": "Низкое значение вертикального критерия."
+                  },
+                  "top_left_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название группы: X низкий, Y высокий."
+                  },
+                  "top_left_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Описание группы или примеры."
+                  },
+                  "top_right_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название группы: X высокий, Y высокий."
+                  },
+                  "top_right_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Описание группы или примеры."
+                  },
+                  "bottom_left_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название группы: X низкий, Y низкий."
+                  },
+                  "bottom_left_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Описание группы или примеры."
+                  },
+                  "bottom_right_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Название группы: X высокий, Y низкий."
+                  },
+                  "bottom_right_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Описание группы или примеры."
+                  }
+                },
+                "required": [
+                  "title",
+                  "y_high",
+                  "x_low",
+                  "x_high",
+                  "y_low",
+                  "top_left_title",
+                  "top_left_body",
+                  "top_right_title",
+                  "top_right_body",
+                  "bottom_left_title",
+                  "bottom_left_body",
+                  "bottom_right_title",
+                  "bottom_right_body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "y_high",
+                          "x_low",
+                          "x_high",
+                          "y_low",
+                          "top_left_title",
+                          "top_left_body",
+                          "top_right_title",
+                          "top_right_body",
+                          "bottom_left_title",
+                          "bottom_left_body",
+                          "bottom_right_title",
+                          "bottom_right_body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "top_left_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "top_right_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "bottom_left_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "bottom_right_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "hierarchy"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "root": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Главное понятие, объединяющее три категории."
+                  },
+                  "category_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Название дочерней категории."
+                  },
+                  "category_1_items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 55,
+                    "description": "Два коротких элемента через один перенос строки.",
+                    "pattern": "^[^\\n]+\\n[^\\n]+$"
+                  },
+                  "category_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Название дочерней категории."
+                  },
+                  "category_2_items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 55,
+                    "description": "Два коротких элемента через один перенос строки.",
+                    "pattern": "^[^\\n]+\\n[^\\n]+$"
+                  },
+                  "category_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Название дочерней категории."
+                  },
+                  "category_3_items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 55,
+                    "description": "Два коротких элемента через один перенос строки.",
+                    "pattern": "^[^\\n]+\\n[^\\n]+$"
+                  }
+                },
+                "required": [
+                  "title",
+                  "root",
+                  "category_1_title",
+                  "category_1_items",
+                  "category_2_title",
+                  "category_2_items",
+                  "category_3_title",
+                  "category_3_items"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "root",
+                          "category_1_title",
+                          "category_1_items",
+                          "category_2_title",
+                          "category_2_items",
+                          "category_3_title",
+                          "category_3_items"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "category_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "category_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "category_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 23,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "process"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "step_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Название действия/шага."
+                  },
+                  "step_1_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Что происходит или какой результат шага."
+                  },
+                  "step_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Название действия/шага."
+                  },
+                  "step_2_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Что происходит или какой результат шага."
+                  },
+                  "step_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Название действия/шага."
+                  },
+                  "step_3_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Что происходит или какой результат шага."
+                  },
+                  "step_4_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 22,
+                    "description": "Название действия/шага."
+                  },
+                  "step_4_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Что происходит или какой результат шага."
+                  }
+                },
+                "required": [
+                  "title",
+                  "step_1_title",
+                  "step_1_body",
+                  "step_2_title",
+                  "step_2_body",
+                  "step_3_title",
+                  "step_3_body",
+                  "step_4_title",
+                  "step_4_body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "step_1_title",
+                          "step_1_body",
+                          "step_2_title",
+                          "step_2_body",
+                          "step_3_title",
+                          "step_3_body",
+                          "step_4_title",
+                          "step_4_body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "timeline"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "event_1_date": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 14,
+                    "description": "Дата, период или этап."
+                  },
+                  "event_1_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 27,
+                    "description": "Событие или название этапа."
+                  },
+                  "event_1_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 82,
+                    "description": "Что произошло и почему это важно."
+                  },
+                  "event_2_date": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 14,
+                    "description": "Дата, период или этап."
+                  },
+                  "event_2_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 27,
+                    "description": "Событие или название этапа."
+                  },
+                  "event_2_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 82,
+                    "description": "Что произошло и почему это важно."
+                  },
+                  "event_3_date": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 14,
+                    "description": "Дата, период или этап."
+                  },
+                  "event_3_title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 27,
+                    "description": "Событие или название этапа."
+                  },
+                  "event_3_body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 82,
+                    "description": "Что произошло и почему это важно."
+                  }
+                },
+                "required": [
+                  "title",
+                  "event_1_date",
+                  "event_1_title",
+                  "event_1_body",
+                  "event_2_date",
+                  "event_2_title",
+                  "event_2_body",
+                  "event_3_date",
+                  "event_3_title",
+                  "event_3_body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "event_1_date",
+                          "event_1_title",
+                          "event_1_body",
+                          "event_2_date",
+                          "event_2_title",
+                          "event_2_body",
+                          "event_3_date",
+                          "event_3_title",
+                          "event_3_body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "formula_worked"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "formula": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 25,
+                    "description": "Математическая формула в Unicode: ·, :, ², √; без LaTeX."
+                  },
+                  "variables": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Определения переменных и единиц измерения."
+                  },
+                  "solution_1_line": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Строка решения; исходные данные → подстановка → ответ с единицей."
+                  },
+                  "solution_2_line": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Строка решения; исходные данные → подстановка → ответ с единицей."
+                  },
+                  "solution_3_line": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Строка решения; исходные данные → подстановка → ответ с единицей."
+                  }
+                },
+                "required": [
+                  "title",
+                  "formula",
+                  "variables",
+                  "solution_1_line",
+                  "solution_2_line",
+                  "solution_3_line"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "formula",
+                          "variables",
+                          "solution_1_line",
+                          "solution_2_line",
+                          "solution_3_line"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  },
+                  "solution_3_line": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "practice"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "task": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 145,
+                    "description": "Условие задачи/вопрос, вся необходимая информация."
+                  },
+                  "step_1_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63,
+                    "description": "Одно действие, повелительная форма."
+                  },
+                  "step_2_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63,
+                    "description": "Одно действие, повелительная форма."
+                  },
+                  "step_3_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 63,
+                    "description": "Одно действие, повелительная форма."
+                  }
+                },
+                "required": [
+                  "title",
+                  "task",
+                  "step_1_text",
+                  "step_2_text",
+                  "step_3_text"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "task",
+                          "step_1_text",
+                          "step_2_text",
+                          "step_3_text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "quiz_question"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150,
+                    "description": "Однозначный вопрос по материалу."
+                  },
+                  "option_1_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности."
+                  },
+                  "option_2_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности."
+                  },
+                  "option_3_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности."
+                  },
+                  "option_4_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 62,
+                    "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности."
+                  }
+                },
+                "required": [
+                  "title",
+                  "question",
+                  "option_1_text",
+                  "option_2_text",
+                  "option_3_text",
+                  "option_4_text"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "question",
+                          "option_1_text",
+                          "option_2_text",
+                          "option_3_text",
+                          "option_4_text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              },
+              "correct_option": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence",
+              "correct_option"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "quiz_answer"
+              },
+              "reveal_of": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "reveal_of"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "homework"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "intro": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Общая цель самостоятельной работы."
+                  },
+                  "task_1_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Конкретный шаг задания."
+                  },
+                  "task_2_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Конкретный шаг задания."
+                  },
+                  "task_3_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 65,
+                    "description": "Конкретный шаг задания."
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 35,
+                    "description": "Указанный учителем срок или «Уточнить у учителя»."
+                  },
+                  "submission": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Формат результата и критерий проверки."
+                  }
+                },
+                "required": [
+                  "title",
+                  "intro",
+                  "task_1_text",
+                  "task_2_text",
+                  "task_3_text",
+                  "deadline",
+                  "submission"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "intro",
+                          "task_1_text",
+                          "task_2_text",
+                          "task_3_text",
+                          "deadline",
+                          "submission"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "conclusion"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "takeaway_1_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Один самостоятельный, запоминающийся вывод."
+                  },
+                  "takeaway_2_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Один самостоятельный, запоминающийся вывод."
+                  },
+                  "takeaway_3_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 95,
+                    "description": "Один самостоятельный, запоминающийся вывод."
+                  }
+                },
+                "required": [
+                  "title",
+                  "takeaway_1_text",
+                  "takeaway_2_text",
+                  "takeaway_3_text"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "takeaway_1_text",
+                          "takeaway_2_text",
+                          "takeaway_3_text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "closing"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Короткая завершающая фраза."
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "highlights": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "description": "Exact substring of this field, highlighted once; use only if pedagogically meaningful."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "template_id": {
+                "const": "free_text"
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Заголовок, конкретная тема или вывод; без служебной подписи."
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 260,
+                    "description": "Короткий связный текст; максимум 3 абзаца."
+                  }
+                },
+                "required": [
+                  "title",
+                  "body"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "locator",
+                    "fields"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 220
+                    },
+                    "fields": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "title",
+                          "body"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "template_id",
+              "fields",
+              "evidence"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

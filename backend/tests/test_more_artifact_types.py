@@ -31,10 +31,12 @@ def test_lesson_plan_and_gap_tasks_generate_and_validate(monkeypatch) -> None:
             assert artifact["content"][field]
             validate_content(kind, artifact["content"])
             if kind == "lesson_plan":
-                assert len(completed["result_artifact_ids"]) == 3
+                assert len(completed["result_artifact_ids"]) == 4
                 assert completed["result_artifact_ids"][0] == artifact["id"]
                 companions = [client.get(f"/api/artifacts/{item_id}", headers=headers).json() for item_id in completed["result_artifact_ids"][1:]]
-                assert [item["type"] for item in companions] == [item["type"] for item in artifact["content"]["recommended_materials"]]
+                assert companions[0]["type"] == "presentation"
+                assert len({item["type"] for item in companions}) == 3
+                assert [item["type"] for item in companions[1:]] == [item["type"] for item in artifact["content"]["recommended_materials"]]
                 stages = artifact["content"]["stages"]
                 assert stages[0]["start_minute"] == 0
                 assert stages[-1]["end_minute"] == 45

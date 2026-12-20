@@ -24,3 +24,17 @@ class Publication(Base):
     is_private: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     file_path: Mapped[str] = mapped_column(String(500), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class Solution(Base):
+    __tablename__ = "solutions"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    publication_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("publications.id", ondelete="CASCADE"), index=True)
+    student: Mapped[str] = mapped_column(String(161))
+    grade: Mapped[str] = mapped_column(String(20))
+    title: Mapped[str] = mapped_column(String(255))
+    answers: Mapped[str] = mapped_column(String)
+    score: Mapped[int]
+    total: Mapped[int]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

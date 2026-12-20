@@ -16,6 +16,10 @@ class FolderName(BaseModel):
         return value
 
 
+class TopicFolderCreate(FolderName):
+    curriculum_topic_id: str | None = Field(default=None, max_length=100)
+
+
 class ClassFolderResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
@@ -30,6 +34,7 @@ class TopicFolderResponse(BaseModel):
     id: UUID
     project_id: UUID
     name: str
+    curriculum_topic_id: str | None
     is_default: bool
     created_at: datetime
     updated_at: datetime

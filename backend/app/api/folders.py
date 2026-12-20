@@ -16,7 +16,8 @@ from app.models.artifact import Artifact
 from app.models.generation_job import GenerationJob
 from app.models.publication import Publication
 from app.models.user import User
-from app.schemas.folders import ClassFolderList, ClassFolderResponse, FolderName, TopicFolderList, TopicFolderResponse, WorkspaceResponse, WorkspaceUpdate
+from app.schemas.folders import ClassFolderList, ClassFolderResponse, FolderName, TopicFolderCreate, TopicFolderList, TopicFolderResponse, WorkspaceResponse, WorkspaceUpdate
+from app.services.math_curriculum import topic_ids
 from app.services.folders import require_class, require_topic
 from app.services.projects import delete_project, require_owned as require_project
 from app.services.file_deletion import detach_deletion_sources, queue_file_deletion
@@ -84,9 +85,11 @@ async def list_topics(project_id: UUID, db: Db, user: CurrentUser) -> TopicFolde
 
 
 @router.post("/projects/{project_id}/topics", response_model=TopicFolderResponse, status_code=status.HTTP_201_CREATED)
-async def create_topic(project_id: UUID, data: FolderName, db: Db, user: CurrentUser) -> TopicFolderResponse:
+async def create_topic(project_id: UUID, data: TopicFolderCreate, db: Db, user: CurrentUser) -> TopicFolderResponse:
     await require_project(db, project_id, user.id)
-    folder = TopicFolder(user_id=user.id, project_id=project_id, name=data.name)
+    if data.curriculum_topic_id and data.curriculum_topic_id not in topic_ids():
+        raise HTTPException(422, "Тема программы не найдена.")
+    folder = TopicFolder(user_id=user.id, project_id=project_id, name=data.name, curriculum_topic_id=data.curriculum_topic_id)
     db.add(folder)
     await db.commit()
     await db.refresh(folder)

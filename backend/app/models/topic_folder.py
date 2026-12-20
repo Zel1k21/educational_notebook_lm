@@ -20,6 +20,7 @@ class TopicFolder(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
     project_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
+    curriculum_topic_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     is_default: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     workspace_state: Mapped[dict | None] = mapped_column(JSONB)
     workspace_revision: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("1"))

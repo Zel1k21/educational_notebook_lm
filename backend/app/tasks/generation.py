@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import os
 from datetime import datetime, timezone
@@ -16,6 +17,7 @@ from app.models.source_material import SourceMaterial
 from app.services.artifact_validation import validate_content
 from app.services.generation import provider
 from app.services.project_files import read_project_files
+from app.services.math_curriculum import source_grade_warnings
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +60,12 @@ async def process_generation(job_id: UUID) -> None:
                         from app.services.cloudru_client import generate_artifact
 
                         files = await read_project_files(materials)
+                        curriculum_context = job.parameters.get("curriculum_context", {})
+                        warnings = source_grade_warnings(files, curriculum_context.get("grade"))
+                        if warnings:
+                            parameters = {**job.parameters, "curriculum_context": {**curriculum_context, "source_warnings": warnings}}
+                            job.parameters = parameters
+                            await db.commit()
                         content = await generate_artifact(job.type, job.parameters, files=files)
                     else:
                         content = await provider.generate(job.type, titles, job.parameters)
@@ -79,11 +87,13 @@ async def process_generation(job_id: UUID) -> None:
                             minute += stage["duration_minutes"]
                             stage["end_minute"] = minute
                         validate_content("lesson_plan", content)
-                        brief = "Тема урока: " + content["title"] + "\nЦели урока: " + "; ".join(content["objectives"])
-                        for item in recommendations:
-                            kind = item["type"]
+                        brief = "Согласуй материал с этапами и целями плана урока. Факты бери только из выбранных материалов учителя. План: " + json.dumps(content, ensure_ascii=False)
+                        extras = [item["type"] for item in recommendations]
+                        if "presentation" in extras:
+                            raise ValueError("Presentation is already included in every lesson")
+                        for kind in ["presentation", *extras]:
                             if cloudru:
-                                companion = await generate_artifact(kind, job.parameters, source_text=brief, files=files)
+                                companion = await generate_artifact(kind, job.parameters, files=files, lesson_plan_brief=brief)
                             else:
                                 companion = await provider.generate(kind, titles, job.parameters)
                             validate_content(kind, companion)

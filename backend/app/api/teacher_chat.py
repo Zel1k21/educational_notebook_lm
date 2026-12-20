@@ -44,6 +44,7 @@ class ChatRequest(BaseModel):
     history: list[ChatTurn] = Field(default_factory=list, max_length=12)
     source_text: str = Field(default="", max_length=30000)
     source_material_ids: list[UUID] = Field(default_factory=list, max_length=4)
+    topic_folder_id: UUID | None = None
 
 
 class ChatResponse(BaseModel):
@@ -116,6 +117,9 @@ async def teacher_chat(
     project_id: UUID, data: ChatRequest, db: Db, user: CurrentUser
 ) -> ChatResponse:
     await require_project(db, project_id, user.id)
+    if data.topic_folder_id is not None:
+        from app.services.folders import require_topic
+        await require_topic(db, data.topic_folder_id, project_id, user.id)
 
     key = os.getenv("CLOUDRU_API_KEY")
     if not key:
@@ -123,12 +127,18 @@ async def teacher_chat(
 
     template = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
     messages = [{"role": "system", "content": template["system_prompt"]}]
+    if data.topic_folder_id is not None:
+        from app.services.math_curriculum import build_curriculum_context
+        curriculum_context = await build_curriculum_context(db, project_id, data.topic_folder_id)
+        messages[0]["content"] += "\nМатериалы учителя определяют факты; curriculum_context задаёт педагогические ориентиры и границы сложности. Не заявляй о соответствии ФРП при match_status=unmatched. Не переходи к программе следующего класса."
+    else:
+        curriculum_context = None
     messages.extend(turn.model_dump() for turn in data.history)
 
     question = data.message
-    if data.source_text.strip():
+    if data.source_text.strip() or curriculum_context:
         question = json.dumps(
-            {"вопрос": data.message, "материал учителя": data.source_text},
+            {"вопрос": data.message, "материал учителя": data.source_text, "curriculum_context": curriculum_context},
             ensure_ascii=False,
         )
 
