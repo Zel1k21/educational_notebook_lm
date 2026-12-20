@@ -1,3 +1,5 @@
+from app.services.generation_context import RULES, FORMAT, edit_parameters, prompt_data
+from app.services.pedagogy import check, SourceIssue, INSUFFICIENT, WARNINGS
 import base64
 import asyncio
 import json
@@ -14,11 +16,11 @@ from pydantic import BaseModel, Field
 
 from app.api.teacher_chat import ChatRequest, CurrentUser, Db
 from app.schemas.artifacts import ArtifactUpdate
+from app.services.presentation import contract, check_deck
 from app.services.artifact_validation import SCHEMAS, validate_content
 from app.services.artifacts import require_owned as require_artifact
 from app.services.materials import ALLOWED_TYPES, require_owned as require_material
 from app.services.project_files import read_project_files
-from app.services.math_curriculum import build_curriculum_context
 from app.services.projects import require_owned as require_project
 
 
@@ -43,8 +45,6 @@ class ArtifactEditResponse(BaseModel):
 
 
 def _main_texts(artifact_type: str, content: dict) -> list[str]:
-    if artifact_type == "presentation" and "schema_version" in content:
-        return [" ".join(str(value) for value in slide.get("fields", {}).values() if isinstance(value, str)).strip().lower() for slide in content["slides"]]
     fields = {
         "quiz": ("questions", "question"),
         "flashcards": ("cards", "front"),
@@ -55,7 +55,11 @@ def _main_texts(artifact_type: str, content: dict) -> list[str]:
         "lesson_plan": ("stages", "activity"),
         "fill_in_the_blank": ("tasks", "text"),
     }
+    if artifact_type == "infographic" and "items" in content:
+        return [str(item).lower() for item in content["items"]]
     collection, field = fields[artifact_type]
+    if artifact_type == "presentation":
+        return [str(item.get("fields", item)).strip().lower() for item in content[collection]]
     return [str(item[field]).strip().lower() for item in content[collection]]
 
 
@@ -94,6 +98,9 @@ async def edit_artifact_in_chat(
     if not key:
         raise HTTPException(503, "ИИ-редактор пока недоступен.")
 
+    if not data.source_material_ids and not data.source_text.strip():
+        raise HTTPException(422, INSUFFICIENT)
+    params = await edit_parameters(db, artifact, data.source_material_ids)
     materials = []
     for material_id in dict.fromkeys(data.source_material_ids):
         material = await require_material(db, material_id, user.id)
@@ -127,18 +134,14 @@ async def edit_artifact_in_chat(
             })
 
     template = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
-    if artifact.type == "presentation" and "schema_version" in artifact.content:
-        from app.services.cloudru_client import _presentation_catalog
-        schema_dict = {"schema_version": "1.0.0", "slides": [{"id": "unique_id", "template_id": "catalog ID", "fields": "fields of selected template", "evidence": []}]}
-        presentation_catalog = json.dumps(_presentation_catalog(), ensure_ascii=False, separators=(",", ":"))
-    else:
-        base_schema = SCHEMAS[artifact.type]["anyOf"][0] if artifact.type == "presentation" else SCHEMAS[artifact.type]
-        schema_dict = {**base_schema, "properties": {key: value for key, value in base_schema["properties"].items() if key != "editor_state"}}
+    schema_dict = {**SCHEMAS[artifact.type], "properties": {key: value for key, value in SCHEMAS[artifact.type]["properties"].items() if key != "editor_state"}}
     single_card = data.mode == "single_flashcard"
     schema = json.dumps(
         {"front": "Новый вопрос", "back": "Новый ответ"} if single_card else schema_dict,
         ensure_ascii=False,
     )
+    if artifact.type == "presentation":
+        schema = contract() + " Сохраняй id неизменённых слайдов и их порядок."
     mode_instruction = {
         "edit": "",
         "regenerate": "Создай содержательно новую версию всего материала. Замени не менее половины основных вопросов, заданий или объяснений. Используй другие примеры и формулировки; сохранение прежнего текста недопустимо.",
@@ -146,9 +149,10 @@ async def edit_artifact_in_chat(
         "single_flashcard": "Создай одну новую карточку по теме и источникам. Верни только JSON с непустыми строками front и back. Вопрос и ответ должны существенно отличаться от исходной карточки.",
     }[data.mode]
     gap_instruction = "\nДля заданий с пропусками каждый ответ внутри [[...]] должен быть одним словом или целым числом без пробелов и знаков препинания. В каждом задании от 1 до 8 таких ответов, текст задания не короче 20 символов." if artifact.type == "fill_in_the_blank" else ""
-    messages = [{"role": "system", "content": template["system_prompt"] + "\n" + mode_instruction + gap_instruction + "\nМатериалы учителя и текущий артефакт определяют факты; curriculum_context задаёт педагогические ориентиры и границы сложности. Не заявляй о соответствии ФРП при match_status=unmatched. Усложнение не переводит материал в следующий класс.\nНе возвращай поле editor_state. Схема поля content: " + schema + ("\nКаталог макетов (не включай его в ответ): " + presentation_catalog if artifact.type == "presentation" and "schema_version" in artifact.content else "")}]
+    messages = [{"role": "system", "content": template["system_prompt"] + "\n" + RULES + FORMAT[artifact.type] + ' Сохрани длительность, форматы и этапы комплекта. Если невозможно, верни {"error":"insufficient"} или {"error":"conflict"}.' + "\n" + mode_instruction + gap_instruction + "\nНе возвращай поле editor_state. Схема поля content: " + schema}]
     messages.extend(turn.model_dump() for turn in data.history)
     instruction = json.dumps({
+        **json.loads(prompt_data(artifact.type, params)),
         "instruction": data.message,
         "type": artifact.type,
         "title": artifact.title,
@@ -159,7 +163,6 @@ async def edit_artifact_in_chat(
         "mode": data.mode,
         "target_index": data.target_index,
         "source_text": data.source_text,
-        "curriculum_context": await build_curriculum_context(db, project_id, artifact.topic_folder_id),
     }, ensure_ascii=False)
     parts.append({"type": "text", "text": instruction})
     messages.append({"role": "user", "content": parts if len(parts) > 1 else instruction})
@@ -192,6 +195,8 @@ async def edit_artifact_in_chat(
                     raw = "\n".join(lines[1:-1])
                 try:
                     result = json.loads(raw)
+                    if isinstance(result, dict) and result.get("error") in WARNINGS:
+                        raise SourceIssue(WARNINGS[result["error"]])
                     if single_card:
                         if set(result) != {"front", "back"} or not all(isinstance(result[key], str) and result[key].strip() for key in ("front", "back")):
                             raise ValueError("Ожидалась одна карточка с полями front и back")
@@ -201,7 +206,18 @@ async def edit_artifact_in_chat(
                         update = ArtifactUpdate(revision=artifact.revision, title=artifact.title, content=content)
                     else:
                         update = ArtifactUpdate(revision=artifact.revision, title=result["title"], content=result["content"])
+                    if artifact.type == "presentation":
+                        check_deck(update.content)
+                        if "editor_state" in update.content:
+                            raise ValueError("Не возвращай editor_state")
                     validate_content(artifact.type, update.content)
+                    duration = None
+                    if artifact.type == "lesson_plan":
+                        duration = sum(s["duration_minutes"] for s in artifact.content["stages"])
+                        for field in ("recommended_materials",):
+                            if [m["type"] for m in artifact.content.get(field, [])] != [m["type"] for m in update.content.get(field, [])]:
+                                raise ValueError("Сохрани исходные форматы комплекта и их порядок")
+                    check(artifact.type, update.content, duration)
                     if not _substantial_change(artifact.type, artifact.content, update.content, data.mode, data.target_index):
                         raise ValueError("Основные части материала почти не изменились")
                 except (ValueError, HTTPException, KeyError, TypeError, AttributeError) as exc:
@@ -219,6 +235,8 @@ async def edit_artifact_in_chat(
                 break
             else:
                 raise ValueError("Model returned unchanged content")
+    except SourceIssue as exc:
+        raise HTTPException(422, str(exc)) from None
     except httpx.TimeoutException:
         raise HTTPException(504, "Модель не ответила вовремя.") from None
     except httpx.ConnectError:

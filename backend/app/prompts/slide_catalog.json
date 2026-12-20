@@ -1,0 +1,1970 @@
+{
+  "cover": {
+    "name": "Титульный слайд",
+    "purpose": "Первый слайд: представить тему и смысл урока.",
+    "avoid": "Не использовать для обычного объяснения.",
+    "content": "Начало",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Название темы/урока, 2–8 слов.",
+        "maxLength": 40,
+        "maxLines": 2
+      },
+      "subtitle": {
+        "type": "string",
+        "description": "Класс, контекст или краткая основная идея.",
+        "maxLength": 83,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "subtitle"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "agenda": {
+    "name": "Содержание",
+    "purpose": "Оглавление ровно из четырёх смысловых частей; перед длинным уроком.",
+    "avoid": "Не придумывать разделы, которых дальше нет.",
+    "content": "Начало",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "section_1_title": {
+        "type": "string",
+        "description": "Название реально существующего раздела.",
+        "maxLength": 22,
+        "maxLines": 2
+      },
+      "section_1_description": {
+        "type": "string",
+        "description": "Краткое содержание раздела.",
+        "maxLength": 32,
+        "maxLines": 3
+      },
+      "section_2_title": {
+        "type": "string",
+        "description": "Название реально существующего раздела.",
+        "maxLength": 22,
+        "maxLines": 2
+      },
+      "section_2_description": {
+        "type": "string",
+        "description": "Краткое содержание раздела.",
+        "maxLength": 32,
+        "maxLines": 3
+      },
+      "section_3_title": {
+        "type": "string",
+        "description": "Название реально существующего раздела.",
+        "maxLength": 22,
+        "maxLines": 2
+      },
+      "section_3_description": {
+        "type": "string",
+        "description": "Краткое содержание раздела.",
+        "maxLength": 32,
+        "maxLines": 3
+      },
+      "section_4_title": {
+        "type": "string",
+        "description": "Название реально существующего раздела.",
+        "maxLength": 22,
+        "maxLines": 2
+      },
+      "section_4_description": {
+        "type": "string",
+        "description": "Краткое содержание раздела.",
+        "maxLength": 32,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "section_1_title",
+      "section_1_description",
+      "section_2_title",
+      "section_2_description",
+      "section_3_title",
+      "section_3_description",
+      "section_4_title",
+      "section_4_description"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "section": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "learning_goals": {
+    "name": "Цели урока",
+    "purpose": "Три измеримых результата обучения, действия ученика.",
+    "avoid": "Не путать с планом выступления и абстрактными обещаниями.",
+    "content": "Начало",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "intro": {
+        "type": "string",
+        "description": "Один общий результат или контекст.",
+        "maxLength": 61,
+        "maxLines": 3
+      },
+      "goal_1_action": {
+        "type": "string",
+        "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п.",
+        "maxLength": 40,
+        "maxLines": 2
+      },
+      "goal_2_action": {
+        "type": "string",
+        "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п.",
+        "maxLength": 40,
+        "maxLines": 2
+      },
+      "goal_3_action": {
+        "type": "string",
+        "description": "Наблюдаемое действие: объяснить, сравнить, вычислить и т. п.",
+        "maxLength": 40,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title",
+      "intro",
+      "goal_1_action",
+      "goal_2_action",
+      "goal_3_action"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "goal": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_blue": {
+    "name": "Разделитель",
+    "purpose": "Переход к новому разделу; голубой фон, название центр.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_yellow": {
+    "name": "Разделитель — жёлтый",
+    "purpose": "Переход к новому разделу; жёлтый фон, название снизу слева.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_green": {
+    "name": "Разделитель — зелёный",
+    "purpose": "Переход к новому разделу; зелёный фон, название сверху слева.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_peach": {
+    "name": "Разделитель — персиковый",
+    "purpose": "Переход к новому разделу; персиковый фон, название снизу справа.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_lavender": {
+    "name": "Разделитель — сиреневый",
+    "purpose": "Переход к новому разделу; сиреневый фон, название центр.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "divider_rose": {
+    "name": "Разделитель — розовый",
+    "purpose": "Переход к новому разделу; розовый фон, название асимметрично справа.",
+    "avoid": "Не использовать как информационный слайд или ставить два разделителя подряд.",
+    "content": "Начало",
+    "fields": {
+      "section_title": {
+        "type": "string",
+        "description": "Название нового раздела, 1–4 слова; не содержание раздела.",
+        "maxLength": 27,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "section_title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "text_points": {
+    "name": "Текстовый слайд",
+    "purpose": "Главная идея с одним вводным абзацем и тремя самостоятельными тезисами.",
+    "avoid": "Не использовать для сравнения, дат или длинного конспекта.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "intro": {
+        "type": "string",
+        "description": "Связное объяснение основной мысли, 1–2 предложения.",
+        "maxLength": 104,
+        "maxLines": 3
+      },
+      "point_1_text": {
+        "type": "string",
+        "description": "Один содержательный тезис, без маркера списка.",
+        "maxLength": 61,
+        "maxLines": 3
+      },
+      "point_2_text": {
+        "type": "string",
+        "description": "Один содержательный тезис, без маркера списка.",
+        "maxLength": 61,
+        "maxLines": 3
+      },
+      "point_3_text": {
+        "type": "string",
+        "description": "Один содержательный тезис, без маркера списка.",
+        "maxLength": 61,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "intro",
+      "point_1_text",
+      "point_2_text",
+      "point_3_text"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "point": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "definition": {
+    "name": "Определение",
+    "purpose": "Точное определение термина + пример и важное уточнение.",
+    "avoid": "Не добавлять лишние понятия или придумывать исключения.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Название определяемого понятия.",
+        "maxLength": 32,
+        "maxLines": 2
+      },
+      "definition": {
+        "type": "string",
+        "description": "Определение простым, но точным языком.",
+        "maxLength": 101,
+        "maxLines": 3
+      },
+      "example": {
+        "type": "string",
+        "description": "Конкретный короткий пример.",
+        "maxLength": 72,
+        "maxLines": 3
+      },
+      "caveat": {
+        "type": "string",
+        "description": "Существенное уточнение или граница применимости.",
+        "maxLength": 72,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "definition",
+      "example",
+      "caveat"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "text_image": {
+    "name": "Текст и изображение",
+    "purpose": "Объяснение слева, подтверждающая иллюстрация справа.",
+    "avoid": "Не использовать без доступного изображения или если оно декоративное.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "heading": {
+        "type": "string",
+        "description": "Подзаголовок объяснения.",
+        "maxLength": 25,
+        "maxLines": 2
+      },
+      "body": {
+        "type": "string",
+        "description": "Связь изображения с основной мыслью.",
+        "maxLength": 104,
+        "maxLines": 3
+      },
+      "image": {
+        "type": "image",
+        "description": "Иллюстрация справа, относящаяся к объяснению."
+      }
+    },
+    "required": [
+      "title",
+      "heading",
+      "body",
+      "image"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 1
+  },
+  "image_text": {
+    "name": "Изображение и текст",
+    "purpose": "Изображение слева, комментарий справа; сначала наблюдение, затем интерпретация.",
+    "avoid": "Не использовать без реального изображения.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "heading": {
+        "type": "string",
+        "description": "На что обратить внимание.",
+        "maxLength": 25,
+        "maxLines": 2
+      },
+      "body": {
+        "type": "string",
+        "description": "Объяснение видимых деталей, без неподтверждённых предположений.",
+        "maxLength": 97,
+        "maxLines": 3
+      },
+      "image": {
+        "type": "image",
+        "description": "Главный объект наблюдения слева."
+      }
+    },
+    "required": [
+      "title",
+      "heading",
+      "body",
+      "image"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 1
+  },
+  "image_full": {
+    "name": "Большое изображение",
+    "purpose": "Одна большая иллюстрация, схема, карта, документ или фотография.",
+    "avoid": "Не использовать без изображения; мелкие надписи на картинке должны читаться.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "caption": {
+        "type": "string",
+        "description": "Содержательная подпись: что показано; не инструкция для генерации.",
+        "maxLength": 68,
+        "maxLines": 3
+      },
+      "image": {
+        "type": "image",
+        "description": "Одна широкая иллюстрация, предпочтительно 16:9 или 3:2."
+      }
+    },
+    "required": [
+      "title",
+      "caption",
+      "image"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 1
+  },
+  "image_gallery": {
+    "name": "Галерея изображений",
+    "purpose": "Три визуально сопоставимых объекта или примера.",
+    "avoid": "Не повторять одну картинку; не использовать если доступно меньше трёх.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "image_1_caption": {
+        "type": "string",
+        "description": "Подпись, идентифицирующая именно этот объект.",
+        "maxLength": 35,
+        "maxLines": 3
+      },
+      "image_2_caption": {
+        "type": "string",
+        "description": "Подпись, идентифицирующая именно этот объект.",
+        "maxLength": 35,
+        "maxLines": 3
+      },
+      "image_3_caption": {
+        "type": "string",
+        "description": "Подпись, идентифицирующая именно этот объект.",
+        "maxLength": 35,
+        "maxLines": 3
+      },
+      "image_1": {
+        "type": "image",
+        "description": "Изображение 1 в порядке слева направо."
+      },
+      "image_2": {
+        "type": "image",
+        "description": "Изображение 2 в порядке слева направо."
+      },
+      "image_3": {
+        "type": "image",
+        "description": "Изображение 3 в порядке слева направо."
+      }
+    },
+    "required": [
+      "title",
+      "image_1_caption",
+      "image_2_caption",
+      "image_3_caption",
+      "image_1",
+      "image_2",
+      "image_3"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "image": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 3
+  },
+  "quote": {
+    "name": "Большая цитата",
+    "purpose": "Одна дословная цитата с атрибуцией; акцент на важном высказывании.",
+    "avoid": "Не сочинять цитату и автора; пересказ оформить обычным текстом.",
+    "content": "Объяснение",
+    "fields": {
+      "quote": {
+        "type": "string",
+        "description": "Дословная цитата в кавычках, без имени внутри.",
+        "maxLength": 97,
+        "maxLines": 4
+      },
+      "author": {
+        "type": "string",
+        "description": "Автор или достоверное название источника.",
+        "maxLength": 40,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "quote",
+      "author"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "three_concepts": {
+    "name": "Три понятия",
+    "purpose": "Три понятия одного уровня с параллельными определениями.",
+    "avoid": "Не использовать для причинно-следственной последовательности.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "concept_1_title": {
+        "type": "string",
+        "description": "Краткое название понятия.",
+        "maxLength": 18,
+        "maxLines": 2
+      },
+      "concept_1_body": {
+        "type": "string",
+        "description": "Определение или отличительный признак.",
+        "maxLength": 56,
+        "maxLines": 3
+      },
+      "concept_2_title": {
+        "type": "string",
+        "description": "Краткое название понятия.",
+        "maxLength": 18,
+        "maxLines": 2
+      },
+      "concept_2_body": {
+        "type": "string",
+        "description": "Определение или отличительный признак.",
+        "maxLength": 56,
+        "maxLines": 3
+      },
+      "concept_3_title": {
+        "type": "string",
+        "description": "Краткое название понятия.",
+        "maxLength": 18,
+        "maxLines": 2
+      },
+      "concept_3_body": {
+        "type": "string",
+        "description": "Определение или отличительный признак.",
+        "maxLength": 56,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "concept_1_title",
+      "concept_1_body",
+      "concept_2_title",
+      "concept_2_body",
+      "concept_3_title",
+      "concept_3_body"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "concept": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "comparison": {
+    "name": "Сравнение",
+    "purpose": "Два объекта или подхода по одним критериям.",
+    "avoid": "Не сравнивать несопоставимые сущности; для 3 объектов лучше таблица.",
+    "content": "Объяснение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "side_1_title": {
+        "type": "string",
+        "description": "Название объекта сравнения.",
+        "maxLength": 25,
+        "maxLines": 2
+      },
+      "side_1_body": {
+        "type": "string",
+        "description": "Сопоставимые признаки, преимущества или ограничения.",
+        "maxLength": 104,
+        "maxLines": 3
+      },
+      "side_2_title": {
+        "type": "string",
+        "description": "Название объекта сравнения.",
+        "maxLength": 25,
+        "maxLines": 2
+      },
+      "side_2_body": {
+        "type": "string",
+        "description": "Сопоставимые признаки, преимущества или ограничения.",
+        "maxLength": 104,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "side_1_title",
+      "side_1_body",
+      "side_2_title",
+      "side_2_body"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "side": 2
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "big_number": {
+    "name": "Большое число",
+    "purpose": "Один ключевой количественный показатель с интерпретацией.",
+    "avoid": "Не использовать без подтверждённого числа и единицы измерения.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "value": {
+        "type": "string",
+        "description": "Короткое отображаемое значение с единицей, например 42% или 1,5×.",
+        "maxLength": 5,
+        "maxLines": 2
+      },
+      "label": {
+        "type": "string",
+        "description": "Что измеряется, популяция/период если важны.",
+        "maxLength": 32,
+        "maxLines": 2
+      },
+      "interpretation": {
+        "type": "string",
+        "description": "Интерпретация без преувеличения, с контекстом числа.",
+        "maxLength": 104,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "value",
+      "label",
+      "interpretation"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "four_metrics": {
+    "name": "Четыре показателя",
+    "purpose": "Четыре независимых кратких показателя с общим контекстом.",
+    "avoid": "Если нужно сравнить одинаковые единицы, предпочесть диаграмму.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "intro": {
+        "type": "string",
+        "description": "Что объединяет эти показатели.",
+        "maxLength": 72,
+        "maxLines": 3
+      },
+      "metric_1_value": {
+        "type": "string",
+        "description": "Короткое отображаемое число и единица.",
+        "maxLength": 5,
+        "maxLines": 2
+      },
+      "metric_1_label": {
+        "type": "string",
+        "description": "Что измеряет число, при необходимости год/группа.",
+        "maxLength": 36,
+        "maxLines": 3
+      },
+      "metric_2_value": {
+        "type": "string",
+        "description": "Короткое отображаемое число и единица.",
+        "maxLength": 5,
+        "maxLines": 2
+      },
+      "metric_2_label": {
+        "type": "string",
+        "description": "Что измеряет число, при необходимости год/группа.",
+        "maxLength": 36,
+        "maxLines": 3
+      },
+      "metric_3_value": {
+        "type": "string",
+        "description": "Короткое отображаемое число и единица.",
+        "maxLength": 5,
+        "maxLines": 2
+      },
+      "metric_3_label": {
+        "type": "string",
+        "description": "Что измеряет число, при необходимости год/группа.",
+        "maxLength": 36,
+        "maxLines": 3
+      },
+      "metric_4_value": {
+        "type": "string",
+        "description": "Короткое отображаемое число и единица.",
+        "maxLength": 5,
+        "maxLines": 2
+      },
+      "metric_4_label": {
+        "type": "string",
+        "description": "Что измеряет число, при необходимости год/группа.",
+        "maxLength": 36,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "intro",
+      "metric_1_value",
+      "metric_1_label",
+      "metric_2_value",
+      "metric_2_label",
+      "metric_3_value",
+      "metric_3_label",
+      "metric_4_value",
+      "metric_4_label"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "metric": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "bar_chart": {
+    "name": "Горизонтальная диаграмма",
+    "purpose": "Сравнение четырёх долей или процентов по одинаковой шкале 0–100.",
+    "avoid": "Не использовать для абсолютных чисел, отрицательных значений, смешанных единиц.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "bar_1_label": {
+        "type": "string",
+        "description": "Категория, короткая подпись.",
+        "maxLength": 14,
+        "maxLines": 3
+      },
+      "bar_1_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число процентов 0–100, без знака %."
+      },
+      "bar_2_label": {
+        "type": "string",
+        "description": "Категория, короткая подпись.",
+        "maxLength": 14,
+        "maxLines": 3
+      },
+      "bar_2_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число процентов 0–100, без знака %."
+      },
+      "bar_3_label": {
+        "type": "string",
+        "description": "Категория, короткая подпись.",
+        "maxLength": 14,
+        "maxLines": 3
+      },
+      "bar_3_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число процентов 0–100, без знака %."
+      },
+      "bar_4_label": {
+        "type": "string",
+        "description": "Категория, короткая подпись.",
+        "maxLength": 14,
+        "maxLines": 3
+      },
+      "bar_4_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число процентов 0–100, без знака %."
+      },
+      "insight": {
+        "type": "string",
+        "description": "Вывод из сравнения, без неподтверждённой причинности.",
+        "maxLength": 79,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "bar_1_label",
+      "bar_1_value",
+      "bar_2_label",
+      "bar_2_value",
+      "bar_3_label",
+      "bar_3_value",
+      "bar_4_label",
+      "bar_4_value",
+      "insight"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "bar": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "line_chart": {
+    "name": "Линейный график",
+    "purpose": "Пять последовательных наблюдений одного показателя на равномерных интервалах времени, шкала 0–100.",
+    "avoid": "Не использовать для нерегулярных интервалов, отрицательных чисел, разных показателей или шкалы вне 0–100.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "point_1_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число на шкале 0–100."
+      },
+      "point_1_period": {
+        "type": "string",
+        "description": "Период или дата, по возрастанию времени.",
+        "maxLength": 11,
+        "maxLines": 2
+      },
+      "point_2_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число на шкале 0–100."
+      },
+      "point_2_period": {
+        "type": "string",
+        "description": "Период или дата, по возрастанию времени.",
+        "maxLength": 11,
+        "maxLines": 2
+      },
+      "point_3_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число на шкале 0–100."
+      },
+      "point_3_period": {
+        "type": "string",
+        "description": "Период или дата, по возрастанию времени.",
+        "maxLength": 11,
+        "maxLines": 2
+      },
+      "point_4_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число на шкале 0–100."
+      },
+      "point_4_period": {
+        "type": "string",
+        "description": "Период или дата, по возрастанию времени.",
+        "maxLength": 11,
+        "maxLines": 2
+      },
+      "point_5_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Число на шкале 0–100."
+      },
+      "point_5_period": {
+        "type": "string",
+        "description": "Период или дата, по возрастанию времени.",
+        "maxLength": 11,
+        "maxLines": 2
+      },
+      "insight": {
+        "type": "string",
+        "description": "Наблюдаемый тренд и только подтверждённые причины.",
+        "maxLength": 79,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "point_1_value",
+      "point_1_period",
+      "point_2_value",
+      "point_2_period",
+      "point_3_value",
+      "point_3_period",
+      "point_4_value",
+      "point_4_period",
+      "point_5_value",
+      "point_5_period",
+      "insight"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "point": 5
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "donut_chart": {
+    "name": "Кольцевая диаграмма",
+    "purpose": "Структура целого из четырёх непересекающихся долей.",
+    "avoid": "Не использовать для пересекающихся категорий, независимых процентов или неполной суммы.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "part_1_label": {
+        "type": "string",
+        "description": "Название части целого.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "part_1_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Доля в процентах, число 0–100."
+      },
+      "part_2_label": {
+        "type": "string",
+        "description": "Название части целого.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "part_2_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Доля в процентах, число 0–100."
+      },
+      "part_3_label": {
+        "type": "string",
+        "description": "Название части целого.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "part_3_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Доля в процентах, число 0–100."
+      },
+      "part_4_label": {
+        "type": "string",
+        "description": "Название части целого.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "part_4_value": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Доля в процентах, число 0–100."
+      }
+    },
+    "required": [
+      "title",
+      "part_1_label",
+      "part_1_value",
+      "part_2_label",
+      "part_2_value",
+      "part_3_label",
+      "part_3_value",
+      "part_4_label",
+      "part_4_value"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "part": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "table": {
+    "name": "Таблица",
+    "purpose": "Сопоставление трёх объектов по четырём критериям, 4 столбца и 4 строки данных.",
+    "avoid": "Не использовать как текстовую стену или для длинных ячеек.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "column_1": {
+        "type": "string",
+        "description": "Заголовок столбца; первый — название критерия.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "column_2": {
+        "type": "string",
+        "description": "Заголовок столбца; первый — название критерия.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "column_3": {
+        "type": "string",
+        "description": "Заголовок столбца; первый — название критерия.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "column_4": {
+        "type": "string",
+        "description": "Заголовок столбца; первый — название критерия.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "row_1_col_1": {
+        "type": "string",
+        "description": "Критерий строки",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_1_col_2": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_1_col_3": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_1_col_4": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_2_col_1": {
+        "type": "string",
+        "description": "Критерий строки",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_2_col_2": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_2_col_3": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_2_col_4": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_3_col_1": {
+        "type": "string",
+        "description": "Критерий строки",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_3_col_2": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_3_col_3": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_3_col_4": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_4_col_1": {
+        "type": "string",
+        "description": "Критерий строки",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_4_col_2": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_4_col_3": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      },
+      "row_4_col_4": {
+        "type": "string",
+        "description": "Значение на пересечении критерия и столбца.",
+        "maxLength": 23,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title",
+      "column_1",
+      "column_2",
+      "column_3",
+      "column_4",
+      "row_1_col_1",
+      "row_1_col_2",
+      "row_1_col_3",
+      "row_1_col_4",
+      "row_2_col_1",
+      "row_2_col_2",
+      "row_2_col_3",
+      "row_2_col_4",
+      "row_3_col_1",
+      "row_3_col_2",
+      "row_3_col_3",
+      "row_3_col_4",
+      "row_4_col_1",
+      "row_4_col_2",
+      "row_4_col_3",
+      "row_4_col_4"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "column": 4,
+      "row": 4
+    },
+    "formula": false,
+    "table": true,
+    "images": 0
+  },
+  "matrix_2x2": {
+    "name": "Матрица 2 × 2",
+    "purpose": "Четыре группы по двум независимым осям с понятными крайними значениями.",
+    "avoid": "Не использовать для произвольных четырёх тезисов или причинно-следственной схемы.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "y_high": {
+        "type": "string",
+        "description": "Высокое значение вертикального критерия.",
+        "maxLength": 24,
+        "maxLines": 2
+      },
+      "x_low": {
+        "type": "string",
+        "description": "Низкое значение горизонтального критерия.",
+        "maxLength": 13,
+        "maxLines": 2
+      },
+      "x_high": {
+        "type": "string",
+        "description": "Высокое значение горизонтального критерия.",
+        "maxLength": 13,
+        "maxLines": 2
+      },
+      "y_low": {
+        "type": "string",
+        "description": "Низкое значение вертикального критерия.",
+        "maxLength": 24,
+        "maxLines": 2
+      },
+      "top_left_title": {
+        "type": "string",
+        "description": "Название группы: X низкий, Y высокий.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "top_left_body": {
+        "type": "string",
+        "description": "Описание группы или примеры.",
+        "maxLength": 45,
+        "maxLines": 3
+      },
+      "top_right_title": {
+        "type": "string",
+        "description": "Название группы: X высокий, Y высокий.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "top_right_body": {
+        "type": "string",
+        "description": "Описание группы или примеры.",
+        "maxLength": 45,
+        "maxLines": 3
+      },
+      "bottom_left_title": {
+        "type": "string",
+        "description": "Название группы: X низкий, Y низкий.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "bottom_left_body": {
+        "type": "string",
+        "description": "Описание группы или примеры.",
+        "maxLength": 45,
+        "maxLines": 3
+      },
+      "bottom_right_title": {
+        "type": "string",
+        "description": "Название группы: X высокий, Y низкий.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "bottom_right_body": {
+        "type": "string",
+        "description": "Описание группы или примеры.",
+        "maxLength": 45,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "y_high",
+      "x_low",
+      "x_high",
+      "y_low",
+      "top_left_title",
+      "top_left_body",
+      "top_right_title",
+      "top_right_body",
+      "bottom_left_title",
+      "bottom_left_body",
+      "bottom_right_title",
+      "bottom_right_body"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "hierarchy": {
+    "name": "Иерархия",
+    "purpose": "Одно родительское понятие, три дочерние категории одного уровня, по два элемента.",
+    "avoid": "Не использовать для процесса или пересекающихся категорий.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "root": {
+        "type": "string",
+        "description": "Главное понятие, объединяющее три категории.",
+        "maxLength": 29,
+        "maxLines": 2
+      },
+      "category_1_title": {
+        "type": "string",
+        "description": "Название дочерней категории.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "category_1_items": {
+        "type": "string",
+        "description": "Два коротких элемента через один перенос строки.",
+        "pattern": "^[^\\n]+\\n[^\\n]+$",
+        "maxLength": 40,
+        "maxLines": 2
+      },
+      "category_2_title": {
+        "type": "string",
+        "description": "Название дочерней категории.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "category_2_items": {
+        "type": "string",
+        "description": "Два коротких элемента через один перенос строки.",
+        "pattern": "^[^\\n]+\\n[^\\n]+$",
+        "maxLength": 40,
+        "maxLines": 2
+      },
+      "category_3_title": {
+        "type": "string",
+        "description": "Название дочерней категории.",
+        "maxLength": 17,
+        "maxLines": 2
+      },
+      "category_3_items": {
+        "type": "string",
+        "description": "Два коротких элемента через один перенос строки.",
+        "pattern": "^[^\\n]+\\n[^\\n]+$",
+        "maxLength": 40,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title",
+      "root",
+      "category_1_title",
+      "category_1_items",
+      "category_2_title",
+      "category_2_items",
+      "category_3_title",
+      "category_3_items"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "category": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "process": {
+    "name": "Пошаговая схема",
+    "purpose": "Четыре последовательных шага от начала к результату.",
+    "avoid": "Не использовать для независимых понятий или реальных дат.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "step_1_title": {
+        "type": "string",
+        "description": "Название действия/шага.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "step_1_body": {
+        "type": "string",
+        "description": "Что происходит или какой результат шага.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "step_2_title": {
+        "type": "string",
+        "description": "Название действия/шага.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "step_2_body": {
+        "type": "string",
+        "description": "Что происходит или какой результат шага.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "step_3_title": {
+        "type": "string",
+        "description": "Название действия/шага.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "step_3_body": {
+        "type": "string",
+        "description": "Что происходит или какой результат шага.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "step_4_title": {
+        "type": "string",
+        "description": "Название действия/шага.",
+        "maxLength": 16,
+        "maxLines": 2
+      },
+      "step_4_body": {
+        "type": "string",
+        "description": "Что происходит или какой результат шага.",
+        "maxLength": 47,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "step_1_title",
+      "step_1_body",
+      "step_2_title",
+      "step_2_body",
+      "step_3_title",
+      "step_3_body",
+      "step_4_title",
+      "step_4_body"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "step": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "timeline": {
+    "name": "Хронология",
+    "purpose": "Три этапа в хронологическом порядке с датами или периодами.",
+    "avoid": "Не придумывать даты; не использовать для независимых тезисов.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "event_1_date": {
+        "type": "string",
+        "description": "Дата, период или этап.",
+        "maxLength": 10,
+        "maxLines": 2
+      },
+      "event_1_title": {
+        "type": "string",
+        "description": "Событие или название этапа.",
+        "maxLength": 19,
+        "maxLines": 2
+      },
+      "event_1_body": {
+        "type": "string",
+        "description": "Что произошло и почему это важно.",
+        "maxLength": 59,
+        "maxLines": 3
+      },
+      "event_2_date": {
+        "type": "string",
+        "description": "Дата, период или этап.",
+        "maxLength": 10,
+        "maxLines": 2
+      },
+      "event_2_title": {
+        "type": "string",
+        "description": "Событие или название этапа.",
+        "maxLength": 19,
+        "maxLines": 2
+      },
+      "event_2_body": {
+        "type": "string",
+        "description": "Что произошло и почему это важно.",
+        "maxLength": 59,
+        "maxLines": 3
+      },
+      "event_3_date": {
+        "type": "string",
+        "description": "Дата, период или этап.",
+        "maxLength": 10,
+        "maxLines": 2
+      },
+      "event_3_title": {
+        "type": "string",
+        "description": "Событие или название этапа.",
+        "maxLength": 19,
+        "maxLines": 2
+      },
+      "event_3_body": {
+        "type": "string",
+        "description": "Что произошло и почему это важно.",
+        "maxLength": 59,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "event_1_date",
+      "event_1_title",
+      "event_1_body",
+      "event_2_date",
+      "event_2_title",
+      "event_2_body",
+      "event_3_date",
+      "event_3_title",
+      "event_3_body"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "event": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "formula_worked": {
+    "name": "Формула и решение",
+    "purpose": "Формула, расшифровка обозначений и три последовательные строки решения.",
+    "avoid": "Не использовать для сложной многострочной LaTeX-формулы; здесь только обычный текст/Unicode.",
+    "content": "Данные и схемы",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "formula": {
+        "type": "string",
+        "description": "Математическая формула в Unicode: ·, :, ², √; без LaTeX.",
+        "maxLength": 18,
+        "maxLines": 2
+      },
+      "variables": {
+        "type": "string",
+        "description": "Определения переменных и единиц измерения.",
+        "maxLength": 68,
+        "maxLines": 3
+      },
+      "solution_1_line": {
+        "type": "string",
+        "description": "Строка решения; исходные данные → подстановка → ответ с единицей.",
+        "maxLength": 29,
+        "maxLines": 2
+      },
+      "solution_2_line": {
+        "type": "string",
+        "description": "Строка решения; исходные данные → подстановка → ответ с единицей.",
+        "maxLength": 29,
+        "maxLines": 2
+      },
+      "solution_3_line": {
+        "type": "string",
+        "description": "Строка решения; исходные данные → подстановка → ответ с единицей.",
+        "maxLength": 29,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title",
+      "formula",
+      "variables",
+      "solution_1_line",
+      "solution_2_line",
+      "solution_3_line"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "solution": 3
+    },
+    "formula": true,
+    "table": false,
+    "images": 0
+  },
+  "practice": {
+    "name": "Практическое задание",
+    "purpose": "Одно самостоятельное задание и три последовательные инструкции.",
+    "avoid": "Не выдавать ответ до выполнения; не использовать слишком длинное условие.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "task": {
+        "type": "string",
+        "description": "Условие задачи/вопрос, вся необходимая информация.",
+        "maxLength": 104,
+        "maxLines": 3
+      },
+      "step_1_text": {
+        "type": "string",
+        "description": "Одно действие, повелительная форма.",
+        "maxLength": 45,
+        "maxLines": 3
+      },
+      "step_2_text": {
+        "type": "string",
+        "description": "Одно действие, повелительная форма.",
+        "maxLength": 45,
+        "maxLines": 3
+      },
+      "step_3_text": {
+        "type": "string",
+        "description": "Одно действие, повелительная форма.",
+        "maxLength": 45,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "task",
+      "step_1_text",
+      "step_2_text",
+      "step_3_text"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "step": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "quiz_question": {
+    "name": "Проверка знаний",
+    "purpose": "Один вопрос с четырьмя вариантами и ровно одним правильным.",
+    "avoid": "Не задавать вопрос, на который в источниках нет ответа; не подсвечивать варианты до раскрытия.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "question": {
+        "type": "string",
+        "description": "Однозначный вопрос по материалу.",
+        "maxLength": 108,
+        "maxLines": 3
+      },
+      "option_1_text": {
+        "type": "string",
+        "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности.",
+        "maxLength": 45,
+        "maxLines": 2
+      },
+      "option_2_text": {
+        "type": "string",
+        "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности.",
+        "maxLength": 45,
+        "maxLines": 2
+      },
+      "option_3_text": {
+        "type": "string",
+        "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности.",
+        "maxLength": 45,
+        "maxLines": 2
+      },
+      "option_4_text": {
+        "type": "string",
+        "description": "Правдоподобный вариант, одна строка мысли, без буквы или признака правильности.",
+        "maxLength": 45,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title",
+      "question",
+      "option_1_text",
+      "option_2_text",
+      "option_3_text",
+      "option_4_text"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "option": 4
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "quiz_answer": {
+    "name": "Проверка знаний — ответ",
+    "purpose": "Раскрытие ответа непосредственно после quiz_question; тот же макет и тот же текст, только зелёный маркер.",
+    "avoid": "Не заполнять повторно вопрос, варианты или правильный ответ; не использовать отдельно.",
+    "content": "Практика и завершение",
+    "fields": {},
+    "required": [],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "homework": {
+    "name": "Домашнее задание",
+    "purpose": "Домашнее задание: три действия, срок и формат сдачи.",
+    "avoid": "Не выдумывать дату сдачи; если неизвестна, укажите согласование с учителем или выберите practice.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "intro": {
+        "type": "string",
+        "description": "Общая цель самостоятельной работы.",
+        "maxLength": 72,
+        "maxLines": 3
+      },
+      "task_1_text": {
+        "type": "string",
+        "description": "Конкретный шаг задания.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "task_2_text": {
+        "type": "string",
+        "description": "Конкретный шаг задания.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "task_3_text": {
+        "type": "string",
+        "description": "Конкретный шаг задания.",
+        "maxLength": 47,
+        "maxLines": 3
+      },
+      "deadline": {
+        "type": "string",
+        "description": "Указанный учителем срок или «Уточнить у учителя».",
+        "maxLength": 25,
+        "maxLines": 3
+      },
+      "submission": {
+        "type": "string",
+        "description": "Формат результата и критерий проверки.",
+        "maxLength": 68,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "intro",
+      "task_1_text",
+      "task_2_text",
+      "task_3_text",
+      "deadline",
+      "submission"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "task": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "conclusion": {
+    "name": "Итоги",
+    "purpose": "Три ключевых вывода, которые следуют из уже показанного материала.",
+    "avoid": "Не вводить новые факты в финале.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "takeaway_1_text": {
+        "type": "string",
+        "description": "Один самостоятельный, запоминающийся вывод.",
+        "maxLength": 68,
+        "maxLines": 3
+      },
+      "takeaway_2_text": {
+        "type": "string",
+        "description": "Один самостоятельный, запоминающийся вывод.",
+        "maxLength": 68,
+        "maxLines": 3
+      },
+      "takeaway_3_text": {
+        "type": "string",
+        "description": "Один самостоятельный, запоминающийся вывод.",
+        "maxLength": 68,
+        "maxLines": 3
+      }
+    },
+    "required": [
+      "title",
+      "takeaway_1_text",
+      "takeaway_2_text",
+      "takeaway_3_text"
+    ],
+    "optional": [],
+    "fixed_counts": {
+      "takeaway": 3
+    },
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "closing": {
+    "name": "Завершающий слайд",
+    "purpose": "Финальный слайд, короткое завершение без контактов и подписи.",
+    "avoid": "Не добавлять в конец длинный текст.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Короткая завершающая фраза.",
+        "maxLength": 36,
+        "maxLines": 2
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  },
+  "free_text": {
+    "name": "Свободный макет",
+    "purpose": "Резервный текстовый макет, когда другие композиции не подходят.",
+    "avoid": "Не использовать по умолчанию; не генерировать HTML или свободные координаты.",
+    "content": "Практика и завершение",
+    "fields": {
+      "title": {
+        "type": "string",
+        "description": "Заголовок, конкретная тема или вывод; без служебной подписи.",
+        "maxLength": 46,
+        "maxLines": 2
+      },
+      "body": {
+        "type": "string",
+        "description": "Короткий связный текст; максимум 3 абзаца.",
+        "maxLength": 187,
+        "maxLines": 8
+      }
+    },
+    "required": [
+      "title",
+      "body"
+    ],
+    "optional": [],
+    "fixed_counts": {},
+    "formula": false,
+    "table": false,
+    "images": 0
+  }
+}

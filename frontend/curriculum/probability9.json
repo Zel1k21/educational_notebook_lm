@@ -1,0 +1,1195 @@
+{
+  "plan": [
+    {
+      "name": "Повторение",
+      "hours": 4,
+      "page": 105,
+      "activities": [
+        {
+          "page": 105,
+          "text": "Повторять изученное и выстраивать систему знаний"
+        },
+        {
+          "page": 105,
+          "text": "Решать задачи на представление и описание данных"
+        },
+        {
+          "page": 105,
+          "text": "Решать задачи на нахождение вероятностей объединения и пересечения событий, в том числе независимых, с использованием графических представлений и дерева случайного опыта"
+        }
+      ]
+    },
+    {
+      "name": "Элементы комбинаторики",
+      "hours": 4,
+      "page": 105,
+      "activities": [
+        {
+          "page": 105,
+          "text": "Решать задачи на перечисление упорядоченных пар, троек, перечисление перестановок и сочетаний элементов различных множеств"
+        }
+      ]
+    },
+    {
+      "name": "Геометрическая вероятность",
+      "hours": 4,
+      "page": 106,
+      "activities": [
+        {
+          "page": 106,
+          "text": "Осваивать понятие геометрической вероятности"
+        },
+        {
+          "page": 106,
+          "text": "Решать задачи на нахождение вероятностей в опытах, представимых как выбор точек из многоугольника, круга, отрезка или дуги окружности, числового промежутка"
+        }
+      ]
+    },
+    {
+      "name": "Испытания Бернулли",
+      "hours": 6,
+      "page": 106,
+      "activities": [
+        {
+          "page": 106,
+          "text": "Осваивать понятия: испытание, элементарное событие в испытании (успех и неудача), серия испытаний, наступление первого успеха (неудачи), серия испытаний Бернулли."
+        },
+        {
+          "page": 106,
+          "text": "Решать задачи на нахождение вероятностей событий в серии испытаний до первого успеха, в том числе с применением формулы суммы геометрической прогрессии."
+        },
+        {
+          "page": 106,
+          "text": "Решать задачи на нахождение вероятностей элементарных событий в серии испытаний Бернулли, на нахождение вероятности определенного числа успехов в серии испытаний Бернулли."
+        }
+      ]
+    },
+    {
+      "name": "Случайная величина",
+      "hours": 6,
+      "page": 107,
+      "activities": [
+        {
+          "page": 107,
+          "text": "Освоить понятия: случайная величина, значение случайной величины, распределение вероятностей"
+        },
+        {
+          "page": 107,
+          "text": "Осваивать понятия: математическое ожидание случайной величины как теоретическое среднее значение, дисперсия случайной величины как аналог дисперсии числового набора"
+        },
+        {
+          "page": 107,
+          "text": "Решать задачи на вычисление математического ожидания и дисперсии дискретной случайной величины по заданному распределению, в том числе задач, связанных со страхованием и лотереями"
+        },
+        {
+          "page": 108,
+          "text": "Изучать частоту события в повторяющихся случайных опытах как случайную величину"
+        },
+        {
+          "page": 108,
+          "text": "Решать задачи на измерение вероятностей с помощью частот"
+        },
+        {
+          "page": 108,
+          "text": "Обсуждать роль закона больших чисел в обосновании частотного метода измерения вероятностей"
+        },
+        {
+          "page": 108,
+          "text": "Обсуждать закон больших чисел как проявление статистической устойчивости в изменчивых явлениях, роль закона больших чисел в природе и в жизни человека"
+        }
+      ]
+    },
+    {
+      "name": "Обобщение и контроль",
+      "hours": 10,
+      "page": 108,
+      "activities": [
+        {
+          "page": 108,
+          "text": "Повторять изученное и выстраивать систему знаний"
+        },
+        {
+          "page": 108,
+          "text": "Решать задачи на представление и описание данных"
+        },
+        {
+          "page": 108,
+          "text": "Решать задачи на нахождение вероятностей событий, в том числе в опытах с равновозможными элементарными событиями, вероятностей объединения и пересечения событий, вычислять вероятности в опытах с сериями случайных испытаний"
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "5.1": {
+      "page": 132,
+      "section": "Вероятность и статистика",
+      "text": "Извлекать и преобразовывать информацию, представленную в различных источниках в виде таблиц, диаграмм, графиков, представлять данные в виде таблиц, диаграмм, графиков"
+    },
+    "5.2": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Решать задачи организованным перебором вариантов, а также с использованием комбинаторных правил и методов"
+    },
+    "5.3": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Использовать описательные характеристики для массивов числовых данных, в том числе средние значения и меры рассеивания"
+    },
+    "5.4": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Находить частоты значений и частоты события, в том числе пользуясь результатами проведенных измерений и наблюдений"
+    },
+    "5.5": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Находить вероятности случайных событий в изученных опытах, в том числе в опытах с равновозможными элементарными событиями, в сериях испытаний до первого успеха, в сериях испытаний Бернулли"
+    },
+    "5.6": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Иметь представление о случайной величине и о распределении вероятностей"
+    },
+    "5.7": {
+      "page": 133,
+      "section": "Вероятность и статистика",
+      "text": "Иметь представление о законе больших чисел как о проявлении закономерности в случайной изменчивости и о роли закона больших чисел в природе и обществе"
+    }
+  },
+  "topics": [
+    {
+      "id": "probability-9-06ac6fdf398b",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Повторение",
+      "title": "Таблицы по реальным данным",
+      "official_content": "Представление данных в виде таблиц, диаграмм, графиков, интерпретация данных. Чтение и построение таблиц, диаграмм, графиков по реальным данным",
+      "content_code": "5.1",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Таблицы по реальным данным"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.1",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-38930f8ae05a",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Повторение",
+      "title": "Чтение и построение диаграмм",
+      "official_content": "Представление данных в виде таблиц, диаграмм, графиков, интерпретация данных. Чтение и построение таблиц, диаграмм, графиков по реальным данным",
+      "content_code": "5.1",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Чтение и построение диаграмм"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "диаграммы"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.1",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-cb59683b5232",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Повторение",
+      "title": "Интерпретация графиков реальных данных",
+      "official_content": "Представление данных в виде таблиц, диаграмм, графиков, интерпретация данных. Чтение и построение таблиц, диаграмм, графиков по реальным данным",
+      "content_code": "5.1",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Интерпретация графиков реальных данных"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.1",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-ca419f04ee6f",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Перестановки",
+      "official_content": "Перестановки и факториал",
+      "content_code": "5.2",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Перестановки"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.2",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-e45fe08e52a0",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Факториал",
+      "official_content": "Перестановки и факториал",
+      "content_code": "5.2",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Факториал"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "!"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.2",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-e39f48a2f6d8",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Сочетания",
+      "official_content": "Сочетания и число сочетаний",
+      "content_code": "5.3",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Сочетания"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.3",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-43565ab4cce8",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Вычисление числа сочетаний",
+      "official_content": "Сочетания и число сочетаний",
+      "content_code": "5.3",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "числа сочетаний"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.3",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-2392ba73c895",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Треугольник Паскаля",
+      "official_content": "Треугольник Паскаля. Решение задач с использованием комбинаторики",
+      "content_code": "5.4",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Треугольник Паскаля"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "△"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.4",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-45d22db8b6db",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Элементы комбинаторики",
+      "title": "Комбинаторные задачи",
+      "official_content": "Треугольник Паскаля. Решение задач с использованием комбинаторики",
+      "content_code": "5.4",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Комбинаторные задачи"
+      ],
+      "learning_activities": [
+        0
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.4",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-4be70c58de6f",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Геометрическая вероятность",
+      "title": "Геометрическая вероятность",
+      "official_content": "Геометрическая вероятность. Случайный выбор точки из фигуры на плоскости, из отрезка и из дуги окружности",
+      "content_code": "5.5",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Геометрическая вероятность"
+      ],
+      "learning_activities": [
+        0,
+        1
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "шанс",
+        "P(A)"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.5",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-690c8fb4d9d4",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Геометрическая вероятность",
+      "title": "Случайная точка плоской фигуры",
+      "official_content": "Геометрическая вероятность. Случайный выбор точки из фигуры на плоскости, из отрезка и из дуги окружности",
+      "content_code": "5.5",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Случайная точка плоской фигуры"
+      ],
+      "learning_activities": [
+        0,
+        1
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.5",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-088fe05331ae",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Геометрическая вероятность",
+      "title": "Случайная точка отрезка",
+      "official_content": "Геометрическая вероятность. Случайный выбор точки из фигуры на плоскости, из отрезка и из дуги окружности",
+      "content_code": "5.5",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Случайная точка отрезка"
+      ],
+      "learning_activities": [
+        0,
+        1
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.5",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-b5117f84e79d",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Геометрическая вероятность",
+      "title": "Случайная точка дуги окружности",
+      "official_content": "Геометрическая вероятность. Случайный выбор точки из фигуры на плоскости, из отрезка и из дуги окружности",
+      "content_code": "5.5",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Случайная точка дуги окружности"
+      ],
+      "learning_activities": [
+        0,
+        1
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "окружность"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.5",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-21b8bf22c337",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Испытания Бернулли",
+      "title": "Успех и неудача в испытании",
+      "official_content": "Испытание. Успех и неудача. Серия испытаний до первого успеха",
+      "content_code": "5.6",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Успех и неудача в испытании"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.6",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-477dcfbf6b75",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Испытания Бернулли",
+      "title": "Испытания до первого успеха",
+      "official_content": "Испытание. Успех и неудача. Серия испытаний до первого успеха",
+      "content_code": "5.6",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Испытания до первого успеха"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.6",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-89df5d083b1e",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Испытания Бернулли",
+      "title": "Схема испытаний Бернулли",
+      "official_content": "Серия испытаний Бернулли. Вероятности событий в серии испытаний Бернулли",
+      "content_code": "5.7",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Схема испытаний Бернулли"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.7",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-bb1e05370e17",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Испытания Бернулли",
+      "title": "Вероятности событий в серии испытаний Бернулли",
+      "official_content": "Серия испытаний Бернулли. Вероятности событий в серии испытаний Бернулли",
+      "content_code": "5.7",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Вероятности событий в серии испытаний Бернулли"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2
+      ],
+      "prerequisites": [
+        "probability-9-89df5d083b1e"
+      ],
+      "search_aliases": [
+        "шанс",
+        "P(A)"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.7",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-d556f0d0d811",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Случайная величина",
+      "official_content": "Случайная величина и распределение вероятностей",
+      "content_code": "5.8",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Случайная величина"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.8",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-7915dcaf4e81",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Распределение вероятностей",
+      "official_content": "Случайная величина и распределение вероятностей",
+      "content_code": "5.8",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Распределение вероятностей"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "÷",
+        ":",
+        "шанс",
+        "P(A)"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.8",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-c783416d502c",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Математическое ожидание как теоретическое среднее",
+      "official_content": "Математическое ожидание и дисперсия. Примеры математического ожидания как теоретического среднего значения величины",
+      "content_code": "5.9",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Математическое ожидание"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.9",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-3bc4ca83ece2",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Дисперсия случайной величины",
+      "official_content": "Математическое ожидание и дисперсия. Примеры математического ожидания как теоретического среднего значения величины",
+      "content_code": "5.9",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Дисперсия случайной величины"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [
+        "probability-9-7915dcaf4e81"
+      ],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.9",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-965514b163c6",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Математическое ожидание числа успехов в испытаниях Бернулли",
+      "official_content": "Математическое ожидание и дисперсия случайной величины «число успехов в серии испытаний Бернулли»",
+      "content_code": "5.10",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Математическое ожидание числа успехов в испытаниях Бернулли"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.10",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-6bb494b5c285",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Дисперсия числа успехов в испытаниях Бернулли",
+      "official_content": "Математическое ожидание и дисперсия случайной величины «число успехов в серии испытаний Бернулли»",
+      "content_code": "5.10",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Дисперсия числа успехов в испытаниях Бернулли"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.10",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-3dd802acfdd8",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Закон больших чисел",
+      "official_content": "Понятие о законе больших чисел. Измерение вероятностей с помощью частот. Роль и значение закона больших чисел в природе и обществе",
+      "content_code": "5.11",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Закон больших чисел"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.11",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-73d5bc4da279",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Измерение вероятностей с помощью частот",
+      "official_content": "Понятие о законе больших чисел. Измерение вероятностей с помощью частот. Роль и значение закона больших чисел в природе и обществе",
+      "content_code": "5.11",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Измерение вероятностей с помощью частот"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [
+        "шанс",
+        "P(A)"
+      ],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.11",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    },
+    {
+      "id": "probability-9-63d587a263b5",
+      "grade": 9,
+      "subject": "Вероятность и статистика",
+      "level": "базовый",
+      "section": "Вероятность и статистика",
+      "subsection": "Случайная величина",
+      "title": "Закон больших чисел в природе и обществе",
+      "official_content": "Понятие о законе больших чисел. Измерение вероятностей с помощью частот. Роль и значение закона больших чисел в природе и обществе",
+      "content_code": "5.11",
+      "learning_outcomes": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7"
+      ],
+      "key_concepts": [
+        "Вероятность и статистика",
+        "Закон больших чисел в природе и обществе"
+      ],
+      "learning_activities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prerequisites": [],
+      "search_aliases": [],
+      "hours": null,
+      "source_document": "ФРП ООО. Математика. 5–9 классы. Базовый уровень",
+      "source_url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf",
+      "source_page": 136,
+      "source_section": "Кодификатор, 9 класс, проверяемые элементы содержания, 5.11",
+      "document_version": "Москва, 2025",
+      "is_methodical_decomposition": true
+    }
+  ]
+}

@@ -16,10 +16,6 @@ class FolderName(BaseModel):
         return value
 
 
-class TopicFolderCreate(FolderName):
-    curriculum_topic_id: str | None = Field(default=None, max_length=100)
-
-
 class ClassFolderResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
@@ -29,12 +25,18 @@ class ClassFolderResponse(BaseModel):
     updated_at: datetime
 
 
+class TopicCreate(FolderName):
+    curriculum_topic_id: str | None = Field(
+        default=None, max_length=64, pattern=r"^(math-[56]|(algebra|geometry|probability)-[789])-[0-9a-f]{12}$"
+    )
+
+
 class TopicFolderResponse(BaseModel):
+    curriculum_topic_id: str | None = None
     model_config = ConfigDict(from_attributes=True)
     id: UUID
     project_id: UUID
     name: str
-    curriculum_topic_id: str | None
     is_default: bool
     created_at: datetime
     updated_at: datetime

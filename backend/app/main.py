@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import asyncio
 
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from redis.asyncio import Redis
@@ -19,7 +20,6 @@ from app.services.storage import storage
 from app.api.teacher_chat import router as teacher_chat_router
 from app.api.folders import router as folders_router
 from app.api.publications import router as publications_router
-from app.api.curriculum import router as curriculum_router
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -29,6 +29,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Рокфор", lifespan=lifespan)
+app.mount("/curriculum", StaticFiles(directory="/frontend/curriculum", check_dir=False), name="curriculum")
 app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(users_router, prefix="/api/users", tags=["users"])
 app.include_router(artifacts_router, prefix="/api/artifacts", tags=["artifacts"])
@@ -40,7 +41,6 @@ app.include_router(artifact_chat_router, prefix="/api/projects", tags=["chat"])
 app.include_router(teacher_chat_router, prefix="/api/projects", tags=["chat"])
 app.include_router(folders_router, prefix="/api", tags=["folders"])
 app.include_router(publications_router, prefix="/api/publications", tags=["publications"])
-app.include_router(curriculum_router, prefix="/api/curriculum", tags=["curriculum"])
 
 
 @app.get("/", include_in_schema=False)

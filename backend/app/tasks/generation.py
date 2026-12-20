@@ -1,5 +1,5 @@
+from app.services.pedagogy import SourceIssue
 import asyncio
-import json
 import logging
 import os
 from datetime import datetime, timezone
@@ -17,7 +17,6 @@ from app.models.source_material import SourceMaterial
 from app.services.artifact_validation import validate_content
 from app.services.generation import provider
 from app.services.project_files import read_project_files
-from app.services.math_curriculum import source_grade_warnings
 
 logger = logging.getLogger(__name__)
 
@@ -60,13 +59,12 @@ async def process_generation(job_id: UUID) -> None:
                         from app.services.cloudru_client import generate_artifact
 
                         files = await read_project_files(materials)
-                        curriculum_context = job.parameters.get("curriculum_context", {})
-                        warnings = source_grade_warnings(files, curriculum_context.get("grade"))
-                        if warnings:
-                            parameters = {**job.parameters, "curriculum_context": {**curriculum_context, "source_warnings": warnings}}
-                            job.parameters = parameters
-                            await db.commit()
-                        content = await generate_artifact(job.type, job.parameters, files=files)
+                        if job.type == "lesson_plan":
+                            from app.services.lesson_generator import create_lesson
+                            bundle = await create_lesson(job.parameters, files=files)
+                            content = bundle["lesson_plan"]
+                        else:
+                            content = await generate_artifact(job.type, job.parameters, files=files)
                     else:
                         content = await provider.generate(job.type, titles, job.parameters)
                     validate_content(job.type, content)
@@ -87,13 +85,12 @@ async def process_generation(job_id: UUID) -> None:
                             minute += stage["duration_minutes"]
                             stage["end_minute"] = minute
                         validate_content("lesson_plan", content)
-                        brief = "Согласуй материал с этапами и целями плана урока. Факты бери только из выбранных материалов учителя. План: " + json.dumps(content, ensure_ascii=False)
                         extras = [item["type"] for item in recommendations]
                         if "presentation" in extras:
                             raise ValueError("Presentation is already included in every lesson")
                         for kind in ["presentation", *extras]:
                             if cloudru:
-                                companion = await generate_artifact(kind, job.parameters, files=files, lesson_plan_brief=brief)
+                                companion = bundle[kind]
                             else:
                                 companion = await provider.generate(kind, titles, job.parameters)
                             validate_content(kind, companion)
@@ -125,13 +122,13 @@ async def process_generation(job_id: UUID) -> None:
                     locked_job.completed_at = datetime.now(timezone.utc)
                     locked_job.error_message = None
                     await db.commit()
-            except Exception:
+            except Exception as exc:
                 logger.exception("Generation failed for job %s", job_id)
                 async with sessions() as db:
                     job = await db.scalar(select(GenerationJob).where(GenerationJob.id == job_id).with_for_update())
                     if job is not None and job.artifact_id is None and job.status != "completed":
                         job.status = "failed"
-                        job.error_message = "Generation failed; check server logs"
+                        job.error_message = str(exc) if isinstance(exc, SourceIssue) else "Не удалось создать материал. Проверьте источники и повторите попытку."
                         job.completed_at = datetime.now(timezone.utc)
                         await db.commit()
             finally:

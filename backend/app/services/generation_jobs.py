@@ -1,3 +1,4 @@
+from app.services.generation_context import folder_parameters
 from datetime import datetime, timezone
 from uuid import UUID
 
@@ -13,7 +14,6 @@ from app.schemas.generations import GenerationCreate, GenerationResponse
 from app.services.storage import storage
 from app.services.projects import resolve_project_id
 from app.services.folders import resolve_topic_id
-from app.services.math_curriculum import build_curriculum_context
 
 
 async def create_job(db: AsyncSession, user_id: UUID, data: GenerationCreate) -> GenerationJob:
@@ -31,8 +31,7 @@ async def create_job(db: AsyncSession, user_id: UUID, data: GenerationCreate) ->
                 raise HTTPException(status_code=409, detail="Source file is unavailable")
     except (BotoCoreError, ClientError, OSError):
         raise HTTPException(status_code=503, detail="File storage unavailable") from None
-    curriculum_context = await build_curriculum_context(db, project_id, topic_folder_id)
-    parameters = {**data.parameters, "curriculum_context": curriculum_context}
+    parameters = await folder_parameters(db, user_id, project_id, topic_folder_id, data.parameters)
     job = GenerationJob(user_id=user_id, project_id=project_id, topic_folder_id=topic_folder_id, type=data.type, parameters=parameters, status="queued")
     db.add(job)
     await db.flush()

@@ -1,3 +1,4 @@
+from app.services.generation_context import RULES, folder_parameters, prompt_data
 import asyncio
 import base64
 import json
@@ -40,11 +41,11 @@ class ChatTurn(BaseModel):
 
 
 class ChatRequest(BaseModel):
+    topic_folder_id: UUID | None = None
     message: ChatText
     history: list[ChatTurn] = Field(default_factory=list, max_length=12)
     source_text: str = Field(default="", max_length=30000)
     source_material_ids: list[UUID] = Field(default_factory=list, max_length=4)
-    topic_folder_id: UUID | None = None
 
 
 class ChatResponse(BaseModel):
@@ -117,31 +118,24 @@ async def teacher_chat(
     project_id: UUID, data: ChatRequest, db: Db, user: CurrentUser
 ) -> ChatResponse:
     await require_project(db, project_id, user.id)
-    if data.topic_folder_id is not None:
-        from app.services.folders import require_topic
-        await require_topic(db, data.topic_folder_id, project_id, user.id)
 
     key = os.getenv("CLOUDRU_API_KEY")
     if not key:
         raise HTTPException(status_code=503, detail="Чат пока недоступен.")
 
     template = json.loads(PROMPT_PATH.read_text(encoding="utf-8"))
-    messages = [{"role": "system", "content": template["system_prompt"]}]
-    if data.topic_folder_id is not None:
-        from app.services.math_curriculum import build_curriculum_context
-        curriculum_context = await build_curriculum_context(db, project_id, data.topic_folder_id)
-        messages[0]["content"] += "\nМатериалы учителя определяют факты; curriculum_context задаёт педагогические ориентиры и границы сложности. Не заявляй о соответствии ФРП при match_status=unmatched. Не переходи к программе следующего класса."
-    else:
-        curriculum_context = None
+    params = await folder_parameters(db, user.id, project_id, data.topic_folder_id, {}) if data.topic_folder_id else {}
+    messages = [{"role": "system", "content": template["system_prompt"] + "\n" + RULES}]
     messages.extend(turn.model_dump() for turn in data.history)
 
     question = data.message
-    if data.source_text.strip() or curriculum_context:
+    if data.source_text.strip():
         question = json.dumps(
-            {"вопрос": data.message, "материал учителя": data.source_text, "curriculum_context": curriculum_context},
+            {"вопрос": data.message, "материал учителя": data.source_text},
             ensure_ascii=False,
         )
 
+    question = prompt_data("chat", params) + "\n" + question
     parts = await _material_parts(db, user.id, project_id, data.source_material_ids)
     user_content = [*parts, {"type": "text", "text": question}] if parts else question
     messages.append({"role": "user", "content": user_content})

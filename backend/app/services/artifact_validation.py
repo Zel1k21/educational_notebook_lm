@@ -1,9 +1,6 @@
+from app.services.presentation import BRANCHES, VERSION, check_deck
 from fastapi import HTTPException
 from jsonschema import Draft202012Validator
-import json
-from pathlib import Path
-
-_PRESENTATION_SCHEMA = json.loads((Path(__file__).resolve().parents[1] / "data" / "rokfor-schema.json").read_text(encoding="utf-8"))
 
 # Temporary v1 contract; see ARTIFACT_SCHEMAS.md.
 SCHEMAS: dict[str, dict] = {
@@ -20,10 +17,21 @@ SCHEMAS: dict[str, dict] = {
             "properties": {"title": {"type": "string", "minLength": 1}, "body": {"type": "string"}}}}},
     },
     "infographic": {
-        "type": "object", "required": ["sections"], "additionalProperties": False,
-        "properties": {"sections": {"type": "array", "minItems": 1, "items": {
-            "type": "object", "required": ["heading", "text"], "additionalProperties": False,
-            "properties": {"heading": {"type": "string", "minLength": 1}, "text": {"type": "string"}}}}},
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "sections": {"type": "array", "minItems": 1, "items": {
+                "type": "object", "required": ["heading", "text"], "additionalProperties": False,
+                "properties": {"heading": {"type": "string", "minLength": 1}, "text": {"type": "string"}}}},
+            "type": {"enum": ["comparison", "steps", "timeline", "cause_effect", "cycle", "hierarchy", "bars", "pie"]},
+            "items": {"type": "array", "minItems": 1, "maxItems": 60, "items": {
+                "type": "object", "required": ["title", "text"], "additionalProperties": False,
+                "properties": {"title": {"type": "string", "minLength": 1}, "text": {"type": "string"},
+                               "value": {"type": "number", "minimum": 0},
+                               "evidence": {"type": "string", "minLength": 1}}}},
+            "root": {"type": "string"}, "unit": {"type": "string"}, "conclusion": {"type": "string"},
+        },
+        "oneOf": [{"required": ["sections"], "not": {"anyOf": [{"required": ["type"]}, {"required": ["items"]}, {"required": ["unit"]}, {"required": ["root"]}, {"required": ["conclusion"]}]}},
+                  {"required": ["type", "items"], "not": {"required": ["sections"]}}],
     },
     "notes": {
         "type": "object", "required": ["sections"], "additionalProperties": False,
@@ -105,50 +113,70 @@ SCHEMAS: dict[str, dict] = {
     },
 }
 
+for _kind, _collection, _fields in (
+    ("flashcards", "cards", ("front", "back")),
+    ("quiz", "questions", ("question",)),
+    ("notes", "sections", ("body",)),
+    ("lesson_plan", "stages", ("activity",)),
+):
+    SCHEMAS[_kind]["properties"][_collection]["items"]["properties"]["highlights"] = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {field: {"type": "string", "minLength": 1, "maxLength": 80} for field in _fields},
+    }
+
+_deck = SCHEMAS["presentation"]
+_legacy = _deck["properties"]["slides"]["items"]
+_deck["properties"]["schema_version"] = {"const": VERSION}
+_deck["properties"]["slides"]["items"] = {"oneOf": [_legacy, *BRANCHES.values()]}
+
 for _kind in ("quiz", "presentation", "infographic", "notes", "flashcards", "crossword", "lesson_plan", "fill_in_the_blank"):
     SCHEMAS[_kind]["properties"]["editor_state"] = {"type": "object"}
 
-_LEGACY_PRESENTATION_SCHEMA = SCHEMAS["presentation"]
-SCHEMAS["presentation"] = {
-    "anyOf": [
-        _LEGACY_PRESENTATION_SCHEMA,
-        {**_PRESENTATION_SCHEMA, "properties": {**_PRESENTATION_SCHEMA["properties"], "editor_state": {"type": "object"}}},
-    ]
-}
-SCHEMAS["presentation"]["anyOf"][1]["additionalProperties"] = False
-
 
 def validate_content(artifact_type: str, content: dict) -> None:
+    if artifact_type == "presentation" and isinstance(content, dict):
+        slides = content.get("slides")
+        if "schema_version" in content or (isinstance(slides, list) and any(
+            isinstance(s, dict) and "template_id" in s for s in slides
+        )):
+            try:
+                check_deck(content)
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from exc
     validator = Draft202012Validator(SCHEMAS[artifact_type])
     errors = sorted(validator.iter_errors(content), key=lambda error: list(map(str, error.path)))
     if errors:
         error = errors[0]
         path = ".".join(map(str, error.path)) or "content"
         raise HTTPException(status_code=422, detail=f"Invalid artifact content at {path}: {error.message}")
+    if artifact_type == "infographic" and "items" in content:
+        import re
+        chart = content["type"] in ("bars", "pie")
+        items = content["items"]
+        if any(not item["title"].strip() for item in items):
+            raise HTTPException(422, "У каждого блока должен быть заголовок")
+        if not chart and any("value" in item or "evidence" in item for item in items):
+            raise HTTPException(422, "Поля value и evidence нужны только для диаграмм")
+        if chart and any("value" not in item or not item.get("evidence", "").strip() for item in items):
+            raise HTTPException(422, "Для диаграммы нужны числа и цитаты источника")
+        if content["type"] == "pie" and (len(items) > 12 or not any(item.get("value", 0) > 0 for item in items)):
+            raise HTTPException(422, "Для круговой диаграммы нужны до 12 долей с положительной суммой")
+        if chart:
+            if not any(i["value"] > 0 for i in items) or any(
+                i["value"] != 0 and not 1e-6 <= i["value"] < 1e21 for i in items
+            ):
+                raise HTTPException(422, "Выбери качественный тип без числовой диаграммы")
+            if content["type"] == "pie" and content.get("unit", "").strip() == "%" and abs(sum(i["value"] for i in items) - 100) > 1e-8:
+                raise HTTPException(422, "Сумма долей в процентах должна быть 100")
+            for item in items:
+                numbers = re.findall(r"(?<![\w.,/−+-])\d+(?:[.,]\d+)?(?!\w|[.,/]\d)", item["evidence"])
+                if not any(float(n.replace(",", ".")) == item["value"] for n in numbers):
+                    raise HTTPException(422, "Число диаграммы отсутствует в цитате")
     if artifact_type == "quiz":
         for index, question in enumerate(content["questions"]):
             if question["correct_index"] >= len(question["options"]):
                 raise HTTPException(status_code=422, detail=f"Invalid artifact content at questions.{index}.correct_index")
-    if artifact_type == "presentation" and "schema_version" in content:
-        slides = content["slides"]
-        ids = [slide["id"] for slide in slides]
-        if len(set(ids)) != len(ids):
-            raise HTTPException(status_code=422, detail="Invalid presentation: duplicate slide IDs")
-        for index, slide in enumerate(slides):
-            kind = slide["template_id"]
-            if kind == "quiz_question":
-                if index + 1 >= len(slides) or slides[index + 1]["template_id"] != "quiz_answer" or slides[index + 1]["reveal_of"] != slide["id"]:
-                    raise HTTPException(status_code=422, detail="Invalid presentation: quiz answer must follow its question")
-                options = [slide["fields"][f"option_{n}_text"].strip().casefold() for n in range(1, 5)]
-                if len(set(options)) != 4:
-                    raise HTTPException(status_code=422, detail="Invalid presentation: quiz options must differ")
-            if kind == "quiz_answer" and (index == 0 or slides[index - 1]["template_id"] != "quiz_question" or slide["reveal_of"] != slides[index - 1]["id"]):
-                raise HTTPException(status_code=422, detail="Invalid presentation: answer has no preceding question")
-            if kind == "donut_chart" and abs(sum(slide["fields"][f"part_{n}_value"] for n in range(1, 5)) - 100) > 0.01:
-                raise HTTPException(status_code=422, detail="Invalid presentation: donut proportions must total 100")
-            for field, phrase in slide.get("highlights", {}).items():
-                if phrase not in slide["fields"].get(field, ""):
-                    raise HTTPException(status_code=422, detail=f"Invalid presentation: highlight {field} is absent from the field")
     if artifact_type == "crossword":
         grid = content["grid"]
         width = len(grid[0])
